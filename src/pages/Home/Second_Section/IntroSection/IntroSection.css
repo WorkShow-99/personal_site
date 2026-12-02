@@ -1,0 +1,859 @@
+.intro-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: visible;
+}
+
+.intro-layout {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+
+/* ==========================================
+   LEFT 30% AREA
+========================================== */
+
+.intro-content {
+  width: 45vw;
+  max-width: 45vw;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding-left: 9vw;
+
+  gap: clamp(8px, 1vw, 20px);
+
+  overflow:visible;
+
+  z-index: 2;
+}
+
+
+
+/* ==========================================
+   WORD CONTAINER
+========================================== */
+
+.intro-word {
+  width: clamp(12px, 1.4vw, 22px);
+  height: clamp(12px, 1.4vw, 22px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   DOT
+========================================== */
+
+.intro-dot {
+  position: absolute;
+
+  width: clamp(12px, 1.4vw, 22px);
+  height: clamp(12px, 1.4vw, 22px);
+
+  border-radius: 50%;
+
+  background: #050505;
+
+  transform-origin: center;
+}
+
+
+/* ==========================================
+   WORD TEXT
+========================================== */
+
+.word-text {
+  position: relative;
+
+  display: block;
+
+  opacity: 0;
+
+  transform: scale(0.2);
+
+  /*
+    This is deliberately based on the
+    30vw column rather than the full screen.
+  */
+  font-size: clamp(
+    2rem,
+    8vw,
+    8rem
+  );
+
+  max-width: 100%;
+
+  font-weight: 800;
+
+  line-height: 0.8;
+
+  letter-spacing: -0.07em;
+
+  white-space: nowrap;
+
+  color: #050505;
+
+  transform-origin: center;
+}
+
+
+/* ==========================================
+   RIGHT 70% AREA
+========================================== */
+
+.intro-right {
+  position: absolute;
+
+  left: 30vw;
+  top: 50%;
+
+  width: 70vw;
+  height: 100%;
+
+  opacity: 0;
+
+  transform: translate(40px, -50%);
+
+  z-index: 1;
+}
+
+.intro-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: clamp(24px, 5vw, 80px);
+}
+
+.intro-placeholder span {
+  font-size: clamp(0.6rem, 1vw, 0.9rem);
+
+  letter-spacing: 0.2em;
+
+  font-weight: 600;
+}
+
+.intro-placeholder h3 {
+  margin-top: clamp(12px, 2vw, 24px);
+
+  font-size: clamp(
+    2rem,
+    5vw,
+    6rem
+  );
+
+  line-height: 0.9;
+
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+/* @media (max-width: 900px) {
+  .intro-content {
+    width: 45vw;
+    max-width: 35vw;
+  }
+
+  .word-text {
+    font-size: clamp(
+      1.8rem,
+      8vw,
+      5rem
+    );
+  }
+
+  .intro-right {
+    left: 30vw;
+    width: 70vw;
+  }
+} */
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+
+@media (max-width: 900px) {
+
+  .intro-content {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100vw;
+    max-width: 100vw;
+
+    height: 100%;
+
+    padding-left: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: clamp(8px, 2vw, 16px);
+
+    z-index: 3;
+  }
+
+  .word-text {
+    font-size: clamp(
+      3rem,
+      13vw,
+      7rem
+    );
+  }
+
+  .intro-right {
+    left: 0;
+    top: 0;
+
+    width: 100vw;
+    height: 100%;
+
+    z-index: 2;
+
+    opacity: 0;
+  }
+
+  .intro-photo {
+    left: 50%;
+    top: 38%;
+
+
+    width: clamp(
+      220px,
+      65vw,
+      420px
+    );
+
+    height: clamp(
+      280px,
+      75vw,
+      500px
+    );
+
+    z-index: 4;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .intro-photo {
+    left: 50%;
+
+    top: 38%;
+
+    width: min(70vw, 400px);
+
+    height: min(75vw, 500px);
+
+    transform: translate(-50%, -50%);
+
+    z-index: 4;
+  }
+
+}
+@media (max-width: 600px) {
+  .intro-section {
+    min-height: 1500px;
+  }
+
+  .intro-content {
+    width: 35vw;
+    max-width: 35vw;
+
+    gap: 8px;
+  }
+
+  .intro-word {
+    width: 12px;
+    height: 12px;
+  }
+
+  .intro-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .word-text {
+    /*
+      Smaller because the available
+      horizontal space is only 30vw.
+    */
+    font-size: clamp(
+      1.5rem,
+      7vw,
+      3rem
+    );
+
+    letter-spacing: -0.08em;
+  }
+
+  .intro-right {
+    left: 30vw;
+    width: 70vw;
+  }
+
+  .intro-placeholder {
+    padding: 16px;
+  }
+
+  .intro-placeholder h3 {
+    font-size: clamp(
+      1.5rem,
+      7vw,
+      3rem
+    );
+  }
+}
+
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 380px) {
+  .intro-content {
+    gap: 6px;
+  }
+
+  .intro-word {
+    width: 7px;
+    height: 7px;
+  }
+
+  .intro-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .word-text {
+    font-size: 1.35rem;
+  }
+}
+
+
+/* ==========================================
+   THINKING PHOTO
+========================================== */
+
+/* .intro-photo {
+  position: absolute;
+
+  left: 62%;
+  top: 50%;
+
+  width: clamp(160px, 22vw, 420px);
+  height: clamp(220px, 30vw, 520px);
+
+  transform: translate(-50%, -50%);
+
+  z-index: 2;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+} */
+
+.intro-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+
+
+.intro-photo {
+  position: absolute;
+
+  left: 65%;
+  top: clamp(50%, 60vh, 65%);
+
+  width: clamp(290px, 45vw, 550px);
+  height: clamp(300px, 56vw, 680px);
+
+  transform: translate(-50%, -50%);
+
+  z-index: 3;
+
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.intro-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+
+
+.intro-character {
+  position: absolute;
+
+  left: 68%;
+  top: 50%;
+
+  width: clamp(280px, 32vw, 600px);
+
+  transform: translate(-50%, -50%);
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.intro-character img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.intro-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+/* ==========================================
+   BACKGROUND DRAWING LINE
+========================================== */
+.intro-line {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  overflow: visible;
+}
+
+.intro-line path {
+  vector-effect: non-scaling-stroke;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+.intro-right {
+  position: absolute;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  /* ==========================================
+     MOBILE / TABLET INTRO SECTION
+  ========================================== */
+
+  .intro-section {
+    width: 100%;
+    height: 100vh;
+    min-height: 100px;
+    overflow: hidden;
+  }
+
+  /* ==========================================
+     WORDS
+  ========================================== */
+
+  .intro-content {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    z-index: 3;
+  }
+
+  .intro-word {
+    width: 12px;
+    height: 12px;
+  }
+
+  .intro-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .word-text {
+    font-size: clamp(3rem, 13vw, 6rem);
+
+    line-height: 0.8;
+
+    letter-spacing: -0.08em;
+  }
+
+  /* ==========================================
+     PHOTO
+  ========================================== */
+
+  .intro-photo {
+    position: absolute;
+
+    left: 50%;
+    top: 32%;
+
+    width: min(70vw, 400px);
+    height: min(70vw, 430px);
+
+    transform: translate(-50%, -50%);
+
+    z-index: 4;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    opacity: 0;
+  }
+
+  .intro-photo img {
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+
+    object-fit: cover;
+  }
+
+  /* ==========================================
+     INTRO CONTENT
+  ========================================== */
+
+  .intro-right {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    z-index: 2;
+
+    opacity: 0;
+
+    transform: translateX(100vw);
+
+    pointer-events: none;
+  }
+
+  .intro-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-end;
+
+    padding:
+      20px
+      clamp(24px, 7vw, 50px)
+      clamp(30px, 8vw, 60px);
+  }
+
+  .intro-placeholder span {
+    font-size: 0.7rem;
+
+    letter-spacing: 0.18em;
+  }
+
+  .intro-placeholder h3 {
+    margin-top: 14px;
+
+    font-size: clamp(
+      2.5rem,
+      11vw,
+      5rem
+    );
+
+    line-height: 0.9;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro-photo {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+
+@media (max-width: 900px) {
+  .intro-content {
+    position: absolute;
+    inset: 0;
+    
+    width: 100%;
+    max-width: none;
+    height: 100%;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+  }
+
+  .intro-right {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    transform: translateX(100vw);
+
+    z-index: 5;
+  }
+
+  .intro-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 24px;
+  }
+
+  /* Completely remove image on non-desktop */
+  .intro-photo {
+    display: none !important;
+  }
+}
+
+
+
+
+@media (max-width: 900px) {
+
+  .intro-content {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    max-width: none;
+    height: 100%;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+  }
+
+  .intro-right {
+    position: relative;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    transform: none;
+
+    z-index: 5;
+  }
+
+  .intro-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    position: absolute;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 24px;
+  }
+
+  .intro-photo {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+.text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* .intro-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+} */
+
+.intro-drawing-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+}
+
+
+.mobile-intro-line {
+  position: absolute;
+  width: 120vw;
+  max-width: none;
+  height: auto;
+
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+
+  z-index: 1;
+  pointer-events: none;
+
+  opacity: 0;
+}
+
+.mobile-intro-line-path {
+  will-change: stroke-dashoffset, transform, opacity;
+}

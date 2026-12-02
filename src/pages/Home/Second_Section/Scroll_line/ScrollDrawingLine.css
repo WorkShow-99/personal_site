@@ -1,0 +1,24 @@
+.intro-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.intro-drawing-svg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: -1;
+  pointer-events: none;
+
+  overflow: visible;
+}
+
+.intro-content,
+.intro-photo {
+  position: relative;
+  z-index: 1;
+}

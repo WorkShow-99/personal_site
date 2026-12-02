@@ -1,0 +1,247 @@
+.skills-card {
+  position: relative;
+  width: min(100%, 360px);
+  padding: 30px 28px 34px;
+  box-sizing: border-box;
+
+  color: #f5f5f5;
+  background: #171717;
+
+  border: 2px solid #d7ff38;
+  border-radius: 34px;
+
+  box-shadow:
+    0 0 5px rgb(215 255 56 / 85%),
+    0 0 16px rgb(215 255 56 / 22%);
+
+  transform: rotate(-5deg);
+  transform-origin: center;
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.skills-card:hover {
+  transform: rotate(-2deg) translateY(-4px);
+  box-shadow:
+    0 0 7px rgb(215 255 56 / 95%),
+    0 0 25px rgb(215 255 56 / 30%);
+}
+
+.skills-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.skills-status-dot {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #66ff00;
+  box-shadow: 0 0 12px rgb(102 255 0 / 25%);
+}
+
+.skills-card-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.skills-card-arrow {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #f5f5f5;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: transform 250ms ease;
+}
+
+.skills-card-arrow:hover {
+  transform: translate(3px, -3px);
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0;
+  padding: 0 0 0 17px;
+  list-style: none;
+}
+
+.skills-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.skills-item-dot {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--skill-color, #fff);
+}
+
+.skills-item-name {
+  font-size: clamp(15px, 2.5vw, 21px);
+  line-height: 1.3;
+  font-weight: 400;
+  color: #e8e8e8;
+}
+
+@media (max-width: 480px) {
+  .skills-card {
+    width: min(100%, 320px);
+    padding: 26px 22px 30px;
+    border-radius: 28px;
+  }
+
+  .skills-card-heading {
+    margin-bottom: 22px;
+  }
+
+  .skills-card-heading h2 {
+    font-size: 21px;
+  }
+
+  .skills-list {
+    gap: 12px;
+    padding-left: 10px;
+  }
+
+  .skills-item {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-card,
+  .skills-card-arrow {
+    transition: none;
+  }
+}
+
+
+.skills-floating {
+  position: absolute;
+  z-index: 25;
+
+  /* Beside the character */
+  top: 44%;
+  left: max(3%, calc(50% - 570px));
+
+  width: clamp(175px, 19vw, 245px);
+
+  transform: rotate(-7deg);
+  animation: skills-float 4s ease-in-out infinite;
+}
+
+/* Make the original card compact */
+.skills-floating .skills-card {
+  width: 100%;
+  padding: 18px 17px 20px;
+  border-radius: 23px;
+}
+
+.skills-floating .skills-card-heading {
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.skills-floating .skills-status-dot {
+  width: 16px;
+  height: 16px;
+}
+
+.skills-floating .skills-card-heading h2 {
+  font-size: 17px;
+}
+
+.skills-floating .skills-list {
+  gap: 9px;
+  padding-left: 5px;
+}
+
+.skills-floating .skills-item {
+  gap: 9px;
+}
+
+.skills-floating .skills-item-dot {
+  width: 9px;
+  height: 9px;
+}
+
+.skills-floating .skills-item-name {
+  font-size: clamp(12px, 1.2vw, 15px);
+}
+
+.skills-floating .skills-card-arrow {
+  top: 10px;
+  right: 10px;
+}
+
+/* @keyframes skills-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+} */
+
+/* Smaller laptops and tablets */
+@media (max-width: 1024px) {
+  .skills-floating {
+    top: 48%;
+    left: 20%;
+    width: 180px;
+  }
+}
+
+/* Mobile: position below the character instead of covering it */
+@media (max-width: 640px) {
+  .skills-floating {
+    /* top: auto;
+    left: auto; */
+    top: 48%;
+    left: 2%;
+  
+
+     width: 130px;
+     height: 100px;
+    transform: rotate(-4deg);
+  }
+
+  .skills-floating .skills-card {
+    padding: 12px 10px 10px;
+    border-radius: 18px;
+  }
+
+  .skills-floating .skills-item-name {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .skills-floating .skills-list {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-floating {
+    animation: none;
+  }
+}

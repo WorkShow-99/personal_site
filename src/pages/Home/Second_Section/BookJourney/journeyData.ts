@@ -1,0 +1,51 @@
+export const journeySteps = [
+  {
+    id: 1,
+    number: "01",
+    title: "Coffee",
+    description: "Grab a coffee, sit down and have a good conversation.",
+    icon: "☕",
+  },
+  {
+    id: 2,
+    number: "02",
+    title: "Shopping",
+    description: "Go out, explore some shops and discover something interesting.",
+    icon: "🛍️",
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "Explore",
+    description: "Let's discover a new place and see where the day takes us.",
+    icon: "🗺️",
+  },
+  {
+    id: 4,
+    number: "04",
+    title: "Movie",
+    description: "Pick a movie, grab some snacks and enjoy the show.",
+    icon: "🎬",
+  },
+  {
+    id: 5,
+    number: "05",
+    title: "Play",
+    description: "Chess, games or anything competitive and fun.",
+    icon: "♟️",
+  },
+  {
+    id: 6,
+    number: "06",
+    title: "Go Out",
+    description: "Sometimes we don't need a plan. Let's just go.",
+    icon: "🚶",
+  },
+  {
+    id: 7,
+    number: "07",
+    title: "Chat",
+    description: "Stay in and have a good conversation online.",
+    icon: "💬",
+  },
+];

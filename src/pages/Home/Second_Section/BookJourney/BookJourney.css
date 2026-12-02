@@ -1,0 +1,107 @@
+.book-journey {
+  position: relative;
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journey-map {
+  width: 100%;
+  height: 100%;
+}
+
+.journey-svg {
+  width: 100%;
+  height: auto;
+
+  display: block;
+}
+.journey-svg {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+}
+
+.journey-route {
+  fill: none;
+
+  stroke: #9a0d06;
+  stroke-width: 8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+
+.journey-point {
+  position: absolute;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #9a0d06;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 5;
+}
+
+
+
+.journey-point {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: #9a0d06;
+
+  left: 0;
+  top: 0;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 5;
+}
+
+.journey-camera {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  left: 0;
+  top: 0;
+}
+
+.journey-map {
+  position: absolute;
+
+  width: 1000px;
+  height: 1800px;
+
+  left: 50%;
+  top: 0;
+
+  transform: translateX(-50%);
+}
+
+.book-journey {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+}

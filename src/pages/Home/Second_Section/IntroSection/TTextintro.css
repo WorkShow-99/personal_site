@@ -1,0 +1,17 @@
+
+
+
+
+.text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  text-align: center;
+}
+
+.char {
+  opacity: 0.1;
+  /* transition: opacity 0.15s linear; https://gsap.com/resources/mistakes/#using-css-transitions-and-gsap-on-the-same-properties */
+}

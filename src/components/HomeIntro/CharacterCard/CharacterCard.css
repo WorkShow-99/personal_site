@@ -1,0 +1,239 @@
+
+.character-card-scene {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 420px;
+  padding: 32px 16px;
+  box-sizing: border-box;
+
+  perspective: 1000px;
+  perspective-origin: center;
+  z-index: 99999;
+}
+
+.character-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  width: min(100%, 430px);
+  min-height: 400px;
+  padding: 20px;
+
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+  
+}
+
+.character-card-glow {
+  position: absolute;
+  inset: 12%;
+  z-index: 0;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(213 255 114 / 45%) 0%,
+    rgb(213 255 114 / 15%) 45%,
+    transparent 72%
+  );
+
+  filter: blur(24px);
+  transform: translateZ(-25px);
+  pointer-events: none;
+}
+
+.character-card-image {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  max-height: 480px;
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: translateZ(35px);
+  transform-style: preserve-3d;
+
+  user-select: none;
+  pointer-events: none;
+  z-index: 99999;
+
+}
+
+@media (max-width: 520px) {
+  .character-card-scene {
+    min-height: 340px;
+    padding: 20px 8px;
+  }
+
+  .character-card {
+    min-height: 320px;
+    padding: 12px;
+  }
+
+  .character-card-image {
+    max-width: 290px;
+    max-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-card {
+    will-change: auto;
+  }
+}
+
+
+
+.character-card-scene {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(480px, 65vw, 760px);
+  padding: 0;
+  perspective: 1000px;
+}
+
+.character-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 750px);
+  min-height: clamp(480px, 65vw, 760px);
+  padding: 0;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.character-card-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(90vw, 650px);
+  max-width: none;
+  max-height: 720px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  transform: translateZ(35px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 520px) {
+  .character-card-scene,
+  .character-card {
+    min-height: 420px;
+  }
+
+  .character-card-image {
+    width: min(96vw, 440px);
+    max-height: 980px;
+  }
+}
+
+
+
+
+
+.character-card-scene {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(480px, 65vw, 760px);
+  padding: 0;
+  perspective: 1000px;
+}
+
+.character-card {
+  position: relative;
+  display: grid;
+  z-index: 2147483647;
+
+  place-items: center;
+  width: min(100%, 750px);
+  min-height: clamp(480px, 65vw, 760px);
+  padding: 0;
+  transform-style: preserve-3d;
+}
+
+.character-card-image {
+  position: relative;
+  z-index: 900000000;
+  display: block;
+  width: min(95vw, 720px);
+  max-width: none;
+  max-height: 890px;
+  height: auto;
+  object-fit: contain;
+  transform: translateZ(35px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 520px) {
+  .character-card-scene,
+  .character-card {
+    min-height: 620px;
+
+  }
+
+  .character-card-image {
+    width: min(105vw, 480px);
+    max-height: 1000px;
+  }
+}
+
+
+
+
+
+.character-card-scene {
+  perspective: 1000px;
+  perspective-origin: center;
+}
+
+.character-card {
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.character-card-image {
+  display: block;
+  width: min(90vw, 650px);
+  height: auto;
+  object-fit: contain;
+  transform: translateZ(25px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-card {
+    will-change: auto;
+  }
+}
+
+.character-scroll-wrapper {
+  position: relative;
+  width: 100%;
+  will-change: transform;
+}
+
+.character-card {
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}

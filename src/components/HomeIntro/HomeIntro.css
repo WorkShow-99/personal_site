@@ -1,0 +1,127 @@
+
+
+.home-intro {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 55px 24px 28px;
+  overflow-x: clip;
+
+  color: #20231f;
+  background-color: #f5f1e8;
+
+  /* Background grid */
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(32, 35, 31, 0.09) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(32, 35, 31, 0.09) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+  background-position: center top;
+}
+
+.headline-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 10px 28px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+@media (max-width: 800px) {
+  .home-intro {
+    padding: 48px 20px 25px;
+    background-size: 32px 32px;
+  }
+
+  .headline-wrapper {
+    padding-inline: 4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-intro {
+    min-height: 100svh;
+    padding: 35px 12px 22px;
+    background-size: 24px 24px;
+  }
+
+  .headline-wrapper {
+    padding: 10px 2px 24px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+.character-wrapper {
+  position: absolute;
+  isolation: isolate;
+}
+
+.explore-sticker {
+  position: absolute;
+  z-index: 99;
+  top: 42%;
+  right: 60%;
+  width: clamp(110px, 18vw, 230px);
+  transform: rotate(19deg);
+  pointer-events: none;
+}
+
+.explore-sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+/* 
+@keyframes sticker-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-2deg);
+  }
+} */
+
+@media (max-width: 768px) {
+  .explore-sticker {
+    top: 32%;
+    right: 70%;
+    width: clamp(90px, 25vw, 150px);
+  }
+}
+
+@media (max-width: 480px) {
+  .explore-sticker {
+    top: 38%;
+    right: 70%;
+    width: clamp(75px, 23vw, 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-sticker {
+    animation: none;
+  }
+}

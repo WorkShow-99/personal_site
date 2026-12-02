@@ -1,0 +1,838 @@
+.route-scroll-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Connect & Explore bridge block */
+.route-bridge {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 96px 20px;
+}
+
+.route-bridge__card {
+  max-width: 640px;
+  width: 100%;
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(88, 88, 88, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.route-bridge__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #585858;
+  margin-bottom: 8px;
+}
+
+.route-bridge__title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #1f2419;
+}
+
+.route-bridge__copy {
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #42483b;
+}
+
+.route-bridge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.route-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.route-btn:hover {
+  transform: translateY(-1px);
+}
+
+.route-btn--primary {
+  background: #1f2419;
+  color: #f6f9ed;
+}
+
+.route-btn--secondary {
+  background: #e6ecd8;
+  color: #1f2419;
+  
+}
+
+/* Spacer runway */
+#scrollDist {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Fixed camera stage */
+#container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#map {
+  position: absolute;
+  top: 50px;
+  overflow: visible;
+}
+
+#map text {
+  font-size: 50px;
+  font-family: sans-serif;
+  font-weight: 600;
+  fill: #585858;
+  color: #585858;
+}
+
+.route-scroll-section .infoButton {
+  position: fixed;
+  right: 15px;
+  bottom: 10px;
+  font-family: sans-serif;
+  font-weight: 600;
+  color: #75e809;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.route-scroll-section .info {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 40vh;
+  padding: 20px 30px;
+  background-color: green;
+  visibility: hidden;
+  z-index: 30;
+}
+
+.route-scroll-section .info p {
+  font-size: 18px;
+  font-family: sans-serif;
+  color: #353535;
+}
+
+
+
+#map #line {
+  stroke: #05040449;
+  stroke-width: 9;
+
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  outline: none;
+  filter: none;
+}
+
+#map #theRoute {
+  stroke: #ff5405;
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  outline: none;
+  filter: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.route-scroll-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Connect & Explore bridge block */
+.route-bridge {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(64px, 10vw, 112px) clamp(16px, 4vw, 28px);
+}
+
+.route-bridge__card {
+  max-width: 720px;
+  width: 100%;
+  padding: clamp(28px, 4.5vw, 44px) clamp(22px, 4.5vw, 38px);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(88, 88, 88, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.09);
+}
+
+.route-bridge__eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.route-bridge__title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.8vw, 38px);
+  line-height: 1.15;
+  color: #1f2419;
+}
+
+.route-bridge__copy {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 2.1vw, 18px);
+  line-height: 1.55;
+  color: #42483b;
+}
+
+.route-bridge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.route-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.route-btn:hover {
+  transform: translateY(-1px);
+}
+
+.route-btn--primary {
+  background: #1f2419;
+  color: #f6f9ed;
+}
+
+.route-btn--secondary {
+  background: #e6ecd8;
+  color: #1f2419;
+}
+
+/* Spacer runway */
+#scrollDist {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Fixed camera stage */
+#container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#map {
+  position: relative;
+  top: 50px;
+  display: block;
+  overflow: visible;
+}
+
+#map text {
+  font-family: sans-serif;
+  font-weight: 700;
+  fill: #1e293b;
+}
+
+#map .start {
+  font-size: clamp(42px, 4.5vw, 60px);
+}
+
+#map text.stop-step {
+  font-size: clamp(24px, 2.4vw, 32px);
+  fill: #2563eb;
+  letter-spacing: 0.06em;
+}
+
+#map text.stop-title {
+  font-size: clamp(44px, 4.8vw, 64px);
+}
+
+#map text.stop-subtitle {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+  fill: #475569;
+}
+
+#map .stop-ring {
+  fill: #ffffff;
+  stroke: #2563eb;
+  stroke-width: 8;
+}
+
+#map .stop.last .stop-ring {
+  stroke: #16a34a;
+}
+
+#map .stop.last text.stop-title,
+#map .stop.last text.stop-step {
+  fill: #16a34a;
+}
+
+.route-scroll-section .infoButton {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  font-family: sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #75e809;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.route-scroll-section .info {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 600px);
+  min-height: 220px;
+  height: auto;
+  padding: 24px 32px;
+  border-radius: 16px;
+  background-color: #16a34a;
+  visibility: hidden;
+  z-index: 30;
+}
+
+.route-scroll-section .info p {
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.55;
+  font-family: sans-serif;
+  color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.route-scroll-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Connect & Explore bridge block */
+.route-bridge {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(64px, 10vw, 112px) clamp(16px, 4vw, 28px);
+}
+
+.route-bridge__card {
+  max-width: 720px;
+  width: 100%;
+  padding: clamp(28px, 4.5vw, 44px) clamp(22px, 4.5vw, 38px);
+  border-radius: 16px;
+  background: #faf8f3;
+  border: 2px solid #18181b;
+  box-shadow: 6px 6px 0 #18181b;
+}
+
+.route-bridge__eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #e11d48;
+  margin-bottom: 10px;
+}
+
+.route-bridge__title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.8vw, 38px);
+  line-height: 1.15;
+  color: #18181b;
+}
+
+.route-bridge__copy {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 2.1vw, 18px);
+  line-height: 1.55;
+  color: #3f3f46;
+}
+
+.route-bridge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.route-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 10px;
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid #18181b;
+  transition: transform 0.15s ease;
+}
+
+.route-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.route-btn--primary {
+  background: #18181b;
+  color: #faf8f3;
+}
+
+.route-btn--secondary {
+  background: #faf8f3;
+  color: #18181b;
+}
+
+/* Spacer runway */
+#scrollDist {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Fixed camera stage */
+#container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#map {
+  position: relative;
+  top: 50px;
+  display: block;
+  overflow: visible;
+}
+
+#map .start {
+  font-size: clamp(38px, 4vw, 54px);
+  font-family: sans-serif;
+  font-weight: 800;
+  fill: #18181b;
+}
+
+/* Comic square panel frame in SVG */
+#map .comic-panel-frame {
+  fill: #faf8f3;
+  stroke: #111111;
+  stroke-width: 5;
+  stroke-dasharray: 28 5 18 4 34 6;
+}
+
+#map .comic-panel-fo {
+  overflow: visible;
+}
+
+#map .comic-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 22px 24px;
+  background: #faf8f3;
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: sans-serif;
+  pointer-events: auto;
+}
+
+#map .comic-card--last {
+  border-color: #e11d48;
+  box-shadow: 6px 6px 0 #e11d48;
+}
+
+#map .comic-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#map .comic-card__num {
+  font-size: 24px;
+  font-weight: 800;
+  color: #e11d48;
+  letter-spacing: 0.04em;
+}
+
+#map .comic-card__media {
+  flex: 1;
+  min-height: 130px;
+  margin: 10px 0 12px;
+  border: 2.5px solid #111111;
+  background: #f1efe9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#map .comic-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#map .comic-card__body {
+  text-align: left;
+}
+
+#map .comic-card__title {
+  margin: 0 0 2px;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #111111;
+}
+
+#map .comic-card__subtitle {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e11d48;
+  margin-bottom: 6px;
+}
+
+#map .comic-card__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+.route-scroll-section .infoButton {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  font-family: sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #75e809;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.route-scroll-section .info {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 600px);
+  min-height: 220px;
+  height: auto;
+  padding: 24px 32px;
+  border-radius: 16px;
+  background-color: #16a34a;
+  visibility: hidden;
+  z-index: 30;
+}
+
+.route-scroll-section .info p {
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.55;
+  font-family: sans-serif;
+  color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   JOURNEY COMIC CARD
+========================================= */
+
+#map .comic-panel-frame {
+  fill: #faf8f3;
+  stroke: #111111;
+  stroke-width: 5;
+
+  /*
+   * Irregular dashed pattern gives the
+   * hand-drawn / imperfect boundary.
+   */
+  stroke-dasharray: 46 7 24 5 35 8;
+
+  stroke-linecap: round;
+
+  filter: url("#rough-edge");
+}
+
+#map .comic-panel-fo {
+  overflow: visible;
+}
+
+#map .comic-card {
+  position: relative;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 20px 24px;
+
+  background: #faf8f3;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: sans-serif;
+
+  overflow: hidden;
+
+  pointer-events: auto;
+}
+
+
+/* =========================================
+   STEP NUMBER
+========================================= */
+
+#map .comic-card__number {
+  position: relative;
+
+  font-size: 26px;
+  font-weight: 800;
+
+  color: #e11d48;
+
+  line-height: 1;
+
+  z-index: 4;
+}
+
+
+/* =========================================
+   ARTWORK
+========================================= */
+
+#map .comic-card__art {
+  position: relative;
+
+  width: 100%;
+
+  height: 220px;
+
+  margin-top: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+}
+
+
+/*
+ * IMPORTANT:
+ * The image is deliberately NOT filling
+ * the entire media area.
+ */
+
+#map .comic-card__img {
+  width: 82%;
+  height: 82%;
+
+  object-fit: contain;
+
+  display: block;
+
+  transform:
+    rotate(-6deg)
+    translate(-4px, 2px);
+
+  transform-origin: center;
+
+  /*
+   * Gives the image a little "sticker /
+   * pasted illustration" feeling.
+   */
+  filter: drop-shadow(5px 5px 0 rgba(17, 17, 17, 0.12));
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+
+/*
+ * Slightly different tilt for alternate cards.
+ * This prevents every image from looking identical.
+ */
+
+#map .stop:nth-child(even) .comic-card__img {
+  transform:
+    rotate(5deg)
+    translate(5px, -2px);
+}
+
+#map .stop:nth-child(3n) .comic-card__img {
+  transform:
+    rotate(-3deg)
+    translate(-2px, 3px);
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+#map .comic-card__body {
+  position: relative;
+
+  margin-top: auto;
+
+  padding-top: 8px;
+
+  text-align: left;
+
+  z-index: 3;
+}
+
+#map .comic-card__title {
+  margin: 0;
+
+  font-size: 25px;
+
+  line-height: 1.05;
+
+  font-weight: 800;
+
+  color: #111111;
+
+  text-transform: none;
+}
+
+#map .comic-card__subtitle {
+  margin-top: 5px;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  color: #e11d48;
+}
+
+#map .comic-card__desc {
+  margin: 7px 0 0;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+
+  color: #4b5563;
+}

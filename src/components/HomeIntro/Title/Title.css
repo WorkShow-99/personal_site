@@ -1,0 +1,257 @@
+
+@keyframes headline-enter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) skewY(3deg);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* .animate-headline {
+  animation: headline-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+
+
+.headline-text {
+  font-size: clamp(2.5rem, 7.5vw, 7.5rem);
+  overflow-wrap: anywhere;
+  perspective: 700px;
+}
+
+.headline-letter {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+} */
+
+
+
+.headline-stage {
+  perspective: 1000px;
+  perspective-origin: center;
+  min-height: 32vh;
+  touch-action: pan-y;
+    /* background-color: #f5f1e8; */
+}
+
+.headline-tilt {
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.headline-poster {
+  max-width: 100%;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(2.4rem, 9vw, 9rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+
+  /* Black poster lettering with a white outline */
+  color: #000;
+  -webkit-text-stroke: 2.5px #fff;
+  paint-order: stroke fill;
+
+  overflow-wrap: anywhere;
+  transform-style: preserve-3d;
+}
+
+.headline-letter {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .headline-poster {
+    font-size: clamp(100rem, 10vw, 4rem);
+    letter-spacing: -0.035em;
+    -webkit-text-stroke-width: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-letter {
+    will-change: auto;
+  }
+}
+
+.headline-letter {
+  display: inline-block;
+  white-space: pre;
+}
+
+
+
+
+.headline-letter {
+  display: inline-block;
+  white-space: pre;
+  -webkit-text-stroke: inherit;
+  paint-order: inherit;
+  transition: transform 180ms ease;
+}
+
+.headline-letter:hover {
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+.letter-space {
+  width: 0.25em;
+}
+
+
+.headline-poster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.headline-letter {
+  display: inline-block;
+ text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.25);
+   flex-shrink: 0;
+}
+
+.letter-space {
+  width: 0.3em;
+}
+
+
+
+.headline-stage {
+  width: 100%;
+  max-width: 100%;
+  min-height: 24vh;
+  /* padding: 2.5rem 0.5rem; */
+  perspective: 1000px;
+  perspective-origin: center;
+  overflow: visible;
+  touch-action: pan-y;
+  box-sizing: border-box;
+}
+
+.headline-tilt {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.headline-poster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  width: 100%;
+  max-width: 100%;
+  /* margin: 0 auto; */
+  /* padding: 0.3em 0.15em 0.5em; */
+
+  box-sizing: border-box;
+  font-family: "Bowlby One", Impact, sans-serif;
+  font-size: clamp(3.1rem, 6.2vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  color: #ffeb32;
+  -webkit-text-stroke: clamp(1px, 0.16vw, 2px) #050505;
+  paint-order: stroke fill;
+  filter: drop-shadow(-5px  10px 0 #050505);
+  transform-style: preserve-3d;
+}
+
+.headline-letter {
+  display: inline-block;
+  flex: 0 0 auto;
+  white-space: pre;
+  min-width: 0;
+
+  text-shadow: 1px 2px 3px rgb(0 0 0 / 20%);
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.letter-space {
+  width: 0.25em;
+}
+
+@media (min-width: 768px) {
+  .headline-stage {
+    
+    min-height: 18vh;
+    padding: 3rem 1rem;
+  }
+
+  .headline-poster {
+    font-size: clamp(2.5rem, 10vw, 5.5rem);
+    letter-spacing: -0.06em;
+  }
+}
+
+@media (max-width: 520px) {
+  .headline-stage {
+    min-height: 26vh;
+    padding: 1.5rem 0.25rem;
+  }
+
+  .headline-poster {
+    font-size: clamp(2.25rem, 11vw, 5.2rem);
+    letter-spacing: -0.045em;
+    -webkit-text-stroke-width: 1px;
+    filter: drop-shadow(-3px 7px 0 #050505);
+  }
+
+  .letter-space {
+    width: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-letter {
+    will-change: auto;
+  }
+}
+
+
+.headline-poster {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  white-space: nowrap;
+
+  font-family: "Bowlby One", Impact, sans-serif;
+  font-size: clamp(2rem, 8vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+
+  letter-spacing: -0.07em;
+
+}
+
+.headline-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+}

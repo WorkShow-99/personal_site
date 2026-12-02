@@ -1,0 +1,152 @@
+/* Leave room for the fixed bottom nav (incl. the floating "+" button) */
+.user-bookings {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Status badges ---------- */
+.booking-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.booking-status--confirmed {
+  background: #e8f5e9;
+  color: #216e39;
+}
+
+.booking-status--pending {
+  background: #fff4d6;
+  color: #8a5b00;
+}
+
+.booking-status--inactive {
+  background: #f3f4f6;
+  color: #60656f;
+}
+
+.booking-status--cancelled {
+  background: #fcebea;
+  color: #a52a2a;
+}
+
+/* ---------- Booking card with status-colored accent ---------- */
+.booking-card {
+  --accent: #d4d4d8;
+  --accent-bg: #f3f4f6;
+  --accent-fg: #60656f;
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  background: #fff;
+  padding: 20px 20px 20px 24px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.booking-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.booking-card:hover {
+  border-color: #d4d4d4;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.booking-card--confirmed {
+  --accent: #34a853;
+  --accent-bg: #e8f5e9;
+  --accent-fg: #216e39;
+}
+
+.booking-card--pending {
+  --accent: #f0b429;
+  --accent-bg: #fff4d6;
+  --accent-fg: #8a5b00;
+}
+
+.booking-card--cancelled {
+  --accent: #e5736d;
+  --accent-bg: #fcebea;
+  --accent-fg: #a52a2a;
+}
+
+.booking-card--inactive {
+  --accent: #b8bcc4;
+  --accent-bg: #f3f4f6;
+  --accent-fg: #60656f;
+}
+
+/* "What happens next" line */
+.booking-hint {
+  margin-top: 14px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---------- Summary stat cards ---------- */
+.booking-stat {
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  background: #fff;
+  padding: 14px;
+}
+
+.booking-stat svg {
+  color: #737373;
+}
+
+.booking-stat__value {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.booking-stat__label {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #737373;
+}
+
+.booking-stat--confirmed {
+  background: #f4fbf5;
+  border-color: #d3ecd7;
+}
+.booking-stat--confirmed svg {
+  color: #216e39;
+}
+
+.booking-stat--pending {
+  background: #fffaec;
+  border-color: #f7e6b4;
+}
+.booking-stat--pending svg {
+  color: #8a5b00;
+}
+
+/* ---------- Tabs ---------- */
+.booking-tabs {
+  border-bottom: 1px solid #e5e5e5;
+  scrollbar-width: none;
+}
+
+.booking-tabs::-webkit-scrollbar {
+  display: none;
+}

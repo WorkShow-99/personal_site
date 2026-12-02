@@ -1,0 +1,59 @@
+
+/* Multicolor comic labels */
+
+.heroo-text-label {
+  display: inline-block;
+  max-width: 100%;
+  width: fit-content;
+  margin: 0;
+  padding: clamp(0.3rem, 0.7vw, 0.65rem)
+           clamp(0.65rem, 1.4vw, 1.25rem);
+
+  background: var(--heroo-label-color, #ed2929);
+  color: #ffffff;
+
+  border: clamp(2px, 0.3vw, 4px) solid #111111;
+  box-shadow: clamp(3px, 0.45vw, 5px)
+              clamp(4px, 0.55vw, 6px) 0 #111111;
+
+  font: inherit;
+  font-size: inherit;
+  line-height: 1.25;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  transform-origin: center;
+}
+
+/* Different colors and tilt */
+
+.heroo-tilt-0 {
+  --heroo-label-color: #ed2929;
+  transform: rotate(-0.9deg);
+}
+
+.heroo-tilt-1 {
+  --heroo-label-color: #3155e7;
+  transform: rotate(0.65deg);
+}
+
+.heroo-tilt-2 {
+  --heroo-label-color: #873de8;
+  transform: rotate(-0.45deg);
+}
+
+.heroo-tilt-3 {
+  --heroo-label-color: #f28a22;
+  transform: rotate(0.85deg);
+}
+
+.heroo-tilt-4 {
+  --heroo-label-color: #009b8e;
+  transform: rotate(-0.7deg);
+}
+
+.heroo-tilt-5 {
+  --heroo-label-color: #e74791;
+  transform: rotate(0.4deg);
+}
