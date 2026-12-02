@@ -113,7 +113,7 @@ if (path) {
       function distributeByPosition(vars: {
         amount?: number;
         each?: number;
-        from?: number | "center" | "end" | "edges";
+        from?: number | "center" | "end" | "edges"|"right"|"left";
         base?: number;
         axis?: "x" | "y";
         ease?: string;

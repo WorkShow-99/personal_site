@@ -1,4 +1,4 @@
-import React from "react";
+
 
 export interface RouteStopItem {
   stepNumber: string;
@@ -8,6 +8,7 @@ export interface RouteStopItem {
   x: number;
   y: number;
   image: string;
+  canvas: StopCanvas;
   isLast?: boolean;
 }
 

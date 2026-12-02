@@ -13,7 +13,7 @@ import {
 import {
   getMyBookings,
   type BookingResponse,
-} from "../../../features/availability/bookingApi";
+} from "../../../features/availability/bookingAPi";
 
 import "./UserBooking.css";
 
@@ -33,7 +33,6 @@ const statusLabels: Record<BookingResponse["status"], string> = {
   confirmed: "Confirmed",
   rejected: "Rejected",
   cancelled: "Cancelled",
-  expired: "Expired",
 };
 
 const TZ = "Asia/Kolkata";
@@ -97,7 +96,6 @@ function getStatusClass(status: BookingResponse["status"]) {
     case "pending":
       return "booking-status booking-status--pending";
     case "rejected":
-    case "expired":
       return "booking-status booking-status--inactive";
     case "cancelled":
       return "booking-status booking-status--cancelled";
@@ -105,8 +103,7 @@ function getStatusClass(status: BookingResponse["status"]) {
 }
 
 function getCardClass(status: BookingResponse["status"]) {
-  const tone =
-    status === "rejected" || status === "expired" ? "inactive" : status;
+  const tone = status === "over" ? "inactive" : status;
   return `booking-card booking-card--${tone}`;
 }
 
@@ -138,8 +135,6 @@ function getHint(booking: BookingResponse, now: number) {
     case "cancelled":
       return "This booking was cancelled.";
 
-    case "expired":
-      return "This request expired before it was reviewed.";
   }
 }
 
@@ -151,8 +146,7 @@ function isPast(booking: BookingResponse, now: number) {
   return (
     (booking.status === "confirmed" && getEndTime(booking) <= now) ||
     booking.status === "rejected" ||
-    booking.status === "cancelled" ||
-    booking.status === "expired"
+    booking.status === "cancelled"
   );
 }
 

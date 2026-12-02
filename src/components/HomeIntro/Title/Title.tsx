@@ -173,8 +173,10 @@ useGSAP(() => {
        
         {
           opacity: 1,
-          y: [10, -5, 0],
-          rotateX :  [-5, 100, 0],        // Tilts down -5, overshoots to 10, settles at 0
+          keyframes: [
+            { y: -5, rotateX: 100 },
+            { y: 0, rotateX: 0 },
+          ], // Overshoots, then settles at 0
            scale:1,
           duration: 0.15,
           stagger: 0.095,

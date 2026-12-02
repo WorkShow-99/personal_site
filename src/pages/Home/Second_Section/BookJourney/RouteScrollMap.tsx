@@ -533,12 +533,13 @@
 
 
 
-import React, { useEffect, useRef } from 'react';
+
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import RouteStop, { type RouteStopItem } from './RouteStop';
+import { useEffect, useRef } from 'react';
 import './RouteScrollMap.css';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
@@ -567,6 +568,7 @@ const STOPS: RouteStopItem[] = [
     x: 260,
     y: 420,
     image: '/images/meet.png',
+    canvas: 'poster',
   },
   {
     stepNumber: '02',
@@ -577,6 +579,7 @@ const STOPS: RouteStopItem[] = [
     x: 1320,
     y: 520,
     image: '/images/Coffee.png',
+    canvas: 'poster',
   },
   {
     stepNumber: '03',
@@ -587,6 +590,7 @@ const STOPS: RouteStopItem[] = [
     x: 1300,
     y: 960,
     image: '/images/go_out.png',
+    canvas: 'poster',
   },
   {
     stepNumber: '04',
@@ -597,6 +601,7 @@ const STOPS: RouteStopItem[] = [
     x: 290,
     y: 1180,
     image: '/images/movie.png',
+    canvas: 'poster',
   },
   {
     stepNumber: '05',
@@ -607,6 +612,7 @@ const STOPS: RouteStopItem[] = [
     x: 780,
     y: 1520,
     image: '/images/Idea.png',
+    canvas: 'poster',
   },
   {
     stepNumber: '06',
@@ -617,6 +623,7 @@ const STOPS: RouteStopItem[] = [
     x: 1290,
     y: 1840,
     image: '/images/meet.png',
+    canvas: 'poster',
   },
   {
     stepNumber: '07',
@@ -627,6 +634,7 @@ const STOPS: RouteStopItem[] = [
     x: 820,
     y: 2140,
     image: '/images/Thanks.png',
+    canvas: 'poster',
     isLast: true,
   },
 ];

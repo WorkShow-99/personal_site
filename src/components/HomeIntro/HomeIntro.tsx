@@ -1,20 +1,20 @@
 
 import { useRef } from "react";
-import { ArrowDownRight, ArrowUpRight, Code2, Cpu, Sparkles } from "lucide-react";
+
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import "./HomeIntro.css";
 
 import AnimatedHeadline from "./Title/Title";
 import CharacterCard from "./CharacterCard/CharacterCard";
-import SkillsCard from "./SkillsCard/SkillsCard";
+
 
 
 
 gsap.registerPlugin(useGSAP);
 
 export default function HomeIntro() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null!);
   
 
   useGSAP(
