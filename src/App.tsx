@@ -31,6 +31,8 @@ function App() {
   return (
     <SmoothScroll>
       <AppRoutes />
+
+      {/* helo  */}
     </SmoothScroll>
   );
 }
