@@ -65,7 +65,9 @@ if (path) {
           autoAlpha: 2,
           stagger: distributeByPosition({
             amount: 2,
-            from: "right",
+
+            from: "left",
+
             ease: "power2.inOut",
           }),
         },
@@ -127,7 +129,9 @@ if (path) {
           center: 0.5,
           end: 1,
           edges: 0.5,
-        }[from as "center" | "end" | "edges"] || 0;
+          right: 1,
+          left: 0,
+        }[from as "center" | "end" | "edges" | "right" | "left"] || 0;
 
         let distances: number[] & {
           max?: number;
@@ -136,7 +140,7 @@ if (path) {
           b?: number;
         };
 
-        return (i: number, target: Element, a: Element[]) => {
+        return (i: number, _target: Element, a: Element[]) => {
           const l = a.length;
           let originX: number;
           let originY: number;

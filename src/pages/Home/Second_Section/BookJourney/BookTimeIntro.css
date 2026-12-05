@@ -1,0 +1,119 @@
+.book-time-intro {
+  position: relative;
+  max-width: 1120px;
+  width: 100%;
+  margin-bottom: clamp(5rem, 12vw, 13rem);
+  /* padding: clamp(1rem, 2.5vw, 2rem) 0; */
+  color: #3333f7;
+  padding-top: 100px;
+}
+
+/* .book-time-intro::after {
+  content: "";
+  display: block;
+  width: clamp(64px, 12vw, 140px);
+  height: 4px;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  background: #b91230;
+  border-radius: 999px;
+} */
+
+.book-time-intro h2 {
+  margin: 0;
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+  font-size: clamp(3.25rem, 8.8vw, 9.5rem);
+  line-height: 0.90;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #111111;
+  will-change: transform, opacity;
+}
+
+.book-time-intro p {
+  width: 100%;
+  max-width: none;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  font-family: "Signika Negative", system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.55;
+  font-weight: 400;
+  color: #3f3f46;
+  will-change: transform, opacity;
+}
+
+/* Mobile & narrow screens */
+@media (max-width: 900px) {
+  .book-time-intro {
+    margin-bottom: clamp(3.5rem, 10vw, 6rem);
+  }
+
+  .book-time-intro h2 {
+    font-size: clamp(2.75rem, 12vw, 4.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+  }
+
+  .book-time-intro p {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    line-height: 1.5;
+  }
+}
+
+.book-time-intro h2 span {
+  display: inline-block;
+  padding: 0 0.08em;
+  background-image: linear-gradient(90deg, #fa3b15 0%, #fa2415 100%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  will-change: background-size;
+}
+
+/* Full-width marquee anchored at the bottom center of .book-time-intro */
+.book-time-intro .wrapper {
+  position: relative;
+  left: 50%;
+  width: 120vw;
+  max-width: 150vw;
+  height: 65px;
+  margin-left: 50vw;
+  margin-right: 10vw;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  background: #801515;
+  overflow: hidden;
+}
+
+.book-time-intro .boxes {
+  position: relative;
+  width: 100%;
+  height: 65px;
+}
+
+.book-time-intro .box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 95px;
+  background: transparent;
+  font-size: 30px;
+  line-height: 95px;
+  text-align: center;
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.book-time-intro .wrapper {
+  position: relative;
+  left: 50%;
+  width: 120vw;
+  max-width: none;
+  height: 95px;
+  margin-left: -41vw;
+  margin-right: -30vw;
+  margin-top: clamp(2.5rem, 5vw, 9rem);
+  background: #0c0c0c;
+  overflow: hidden;
+  box-sizing: border-box;
+}

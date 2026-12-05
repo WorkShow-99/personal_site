@@ -99,14 +99,14 @@ import {useGSAP} from "@gsap/react"
 import {SplitText} from "gsap/SplitText";
 
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-
 
 
 gsap.registerPlugin(SplitText, useGSAP);
 
 
-export default function MenuOptions({variant}: {variant: "desktop" | "overlay"}) {
+
+export default function MenuOptions() {
+
   const menuItems = [
     { label: "Skills", href: "/#skills", number: "02" },
     { label: "Updates", href: "/#updates", number: "03" },
@@ -116,9 +116,9 @@ export default function MenuOptions({variant}: {variant: "desktop" | "overlay"})
   ];
 
   useGSAP(() => {
-    const splitText = new SplitText(".navigation-label", {
-      type: "lines, words, chars",
-    });
+
+    
+
 
     gsap.from(".desktop-text", {
       duration: 0.8,
@@ -147,7 +147,9 @@ export default function MenuOptions({variant}: {variant: "desktop" | "overlay"})
   }
 
    function OnMouseLeaves(event: React.MouseEvent<HTMLElement, MouseEvent>) {
-    const target = event.currentTarget;
+
+
+
     event.preventDefault();
 
 

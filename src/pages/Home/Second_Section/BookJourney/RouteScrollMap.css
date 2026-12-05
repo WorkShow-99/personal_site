@@ -156,7 +156,9 @@
 
 #map #theRoute {
   stroke: #ff5405;
-  stroke-width: 8px;
+
+  stroke-width: 3px;
+
   stroke-linecap: round;
   stroke-linejoin: round;
   outline: none;
@@ -507,8 +509,10 @@
 /* Comic square panel frame in SVG */
 #map .comic-panel-frame {
   fill: #faf8f3;
-  stroke: #111111;
-  stroke-width: 5;
+
+  stroke: #891919;
+  stroke-width: 3;
+
   stroke-dasharray: 28 5 18 4 34 6;
 }
 
@@ -652,7 +656,9 @@
 ========================================= */
 
 #map .comic-panel-frame {
-  fill: #faf8f3;
+
+  fill: #d69900;
+
   stroke: #111111;
   stroke-width: 5;
 
@@ -660,9 +666,13 @@
    * Irregular dashed pattern gives the
    * hand-drawn / imperfect boundary.
    */
-  stroke-dasharray: 46 7 24 5 35 8;
+
+  stroke-dasharray:None;
 
   stroke-linecap: round;
+  
+
+
 
   filter: url("#rough-edge");
 }

@@ -242,12 +242,11 @@
 
 
 
-import { useLayoutEffect, useRef,useEffect } from "react";
+
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./IntroSection.css";
-import ScrollDrawingLine from "../Scroll_line/ScrollDrawingLine";
-import IntroTextReveal from "../IntroTextReveal/IntroTextReveal";
 
 
 

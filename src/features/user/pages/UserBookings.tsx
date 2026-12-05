@@ -33,6 +33,10 @@ const statusLabels: Record<BookingResponse["status"], string> = {
   confirmed: "Confirmed",
   rejected: "Rejected",
   cancelled: "Cancelled",
+
+  done: "Completed",
+  over: "Overdue",
+
 };
 
 const TZ = "Asia/Kolkata";
@@ -103,7 +107,9 @@ function getStatusClass(status: BookingResponse["status"]) {
 }
 
 function getCardClass(status: BookingResponse["status"]) {
-  const tone = status === "over" ? "inactive" : status;
+
+  const tone = status === "rejected" ? "inactive" : status;
+
   return `booking-card booking-card--${tone}`;
 }
 
@@ -134,6 +140,7 @@ function getHint(booking: BookingResponse, now: number) {
 
     case "cancelled":
       return "This booking was cancelled.";
+
 
   }
 }

@@ -154,9 +154,7 @@ useEffect(() => {
       {/* </div> */} 
 
 <div className="header-center flex-initial grow align-middle self-center text-center flex items-center gap-12 justify-center">
-<MenuOptions
-  variant="desktop"
-/>
+<MenuOptions />
 </div>
 
 

@@ -1,0 +1,159 @@
+@import url("https://fonts.googleapis.com/css?family=Signika+Negative:300,400&display=swap");
+
+.book-time-info {
+  width: 100%;
+  padding: clamp(5rem, 10vw, 10rem) 5vw;
+  /* background: #f5f4ed; */
+  overflow-x: clip;
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+}
+
+.book-time-intro {
+  max-width: 1000px;
+  margin-bottom: clamp(6rem, 14vw, 15rem);
+}
+/* 
+.book-time-intro h2 {
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 10rem);
+  line-height: 0.85;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+} */
+
+.book-time-intro p {
+  max-width: 650px;
+  margin-top: 2rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.book-time-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  align-items: start;
+}
+
+.book-time-left {
+  position: relative;
+   
+
+}
+
+.book-time-left-inner {
+  padding-top: 32vh;
+  will-change: transform;
+  background: #0b0b0b;
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  padding-left: 1rem;
+  background: #f65050;
+  border-radius: 8px;
+  color: #faf8f3;
+  
+ 
+
+}
+
+.book-time-left span {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+
+}
+
+.book-time-left h3 {
+  margin: 0;
+
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  
+  z-index: 10;
+
+}
+
+.book-time-right {
+  padding-top: 80vh;
+  z-index: 1;
+}
+
+.story-block {
+  min-height: 36vh;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+
+}
+
+.story-block p {
+  max-width: 700px;
+  margin: 0;
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  opacity: 0.2;
+  z-index: 1;
+
+}
+
+.story-final {
+  font-weight: 700;
+  z-index: 1;
+
+}
+
+@media (max-width: 900px) {
+  .book-time-info {
+    padding: 4rem 4vw;
+  }
+
+  .book-time-left h3 {
+    display: block;
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 4vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+}
+  .book-time-intro {
+    margin-bottom: 6rem;
+  }
+
+  .book-time-story {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  z-index: 1;
+
+  }
+
+  .book-time-left-inner {
+    padding-top: 0;
+  z-index: 10;
+
+
+  }
+
+  .book-time-right {
+    padding-top: 0;
+  z-index: 1;
+
+  }
+
+  .story-block {
+    min-height: 17vh;
+  z-index: 1;
+
+  }
+}

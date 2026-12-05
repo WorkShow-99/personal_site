@@ -40,6 +40,7 @@ const FloatingScrollText = ({
           y: -120,
           opacity: 1,
           ease: "none",
+          delay,
           scrollTrigger: {
             trigger: textRef.current,
             start: "top 95%",

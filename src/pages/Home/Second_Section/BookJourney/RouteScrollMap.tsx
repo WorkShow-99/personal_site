@@ -534,23 +534,33 @@
 
 
 
+import  { useEffect, useRef } from 'react';
+
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import RouteStop, { type RouteStopItem } from './RouteStop';
-import { useEffect, useRef } from 'react';
+
 import './RouteScrollMap.css';
+
+
+import RouteBridge from './RouteBridgeProps';
+
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
 const STAGGER_TIMES = [0.125, 0.305, 0.390, 0.560, 0.625, 0.815, 0.98];
-const SCROLL_DIST = 16;
+
+const SCROLL_DIST = 20;
+
 const MAP_BASE_WIDTH = 1600;
 const MAP_BASE_HEIGHT = 2250;
 const MAP_TOP_OFFSET = 50;
 const POINT_SIZE = 84;
-const START_X = 800;
+
+const START_X = 835;
+
 const START_Y = 110;
 
 
@@ -568,7 +578,9 @@ const STOPS: RouteStopItem[] = [
     x: 260,
     y: 420,
     image: '/images/meet.png',
-    canvas: 'poster',
+
+    canvas: 'editorial',
+
   },
   {
     stepNumber: '02',
@@ -579,7 +591,9 @@ const STOPS: RouteStopItem[] = [
     x: 1320,
     y: 520,
     image: '/images/Coffee.png',
-    canvas: 'poster',
+
+    canvas: 'organic',
+
   },
   {
     stepNumber: '03',
@@ -590,7 +604,11 @@ const STOPS: RouteStopItem[] = [
     x: 1300,
     y: 960,
     image: '/images/go_out.png',
-    canvas: 'poster',
+
+    canvas: 'organic',
+
+
+
   },
   {
     stepNumber: '04',
@@ -601,7 +619,10 @@ const STOPS: RouteStopItem[] = [
     x: 290,
     y: 1180,
     image: '/images/movie.png',
-    canvas: 'poster',
+
+    canvas: 'organic',
+
+
   },
   {
     stepNumber: '05',
@@ -612,7 +633,10 @@ const STOPS: RouteStopItem[] = [
     x: 780,
     y: 1520,
     image: '/images/Idea.png',
-    canvas: 'poster',
+
+    canvas: 'organic',
+
+
   },
   {
     stepNumber: '06',
@@ -623,7 +647,10 @@ const STOPS: RouteStopItem[] = [
     x: 1290,
     y: 1840,
     image: '/images/meet.png',
-    canvas: 'poster',
+
+    canvas: 'organic',
+
+
   },
   {
     stepNumber: '07',
@@ -634,13 +661,31 @@ const STOPS: RouteStopItem[] = [
     x: 820,
     y: 2140,
     image: '/images/Thanks.png',
-    canvas: 'poster',
+
+    canvas: 'organic',
+
+
     isLast: true,
   },
 ];
 
-const ROUTE_PATH =
-  'M 800 110 s288.523 489.332-421.266 549.777c-159.465 13.58-259.244-150.702-12.996-312.581C608.837 185.319 1369.43 246.785 1401.36 400.336c23.58 113.423-425.531 264.483-236.338 331.51 209.038 74.059 285.398 52.835 25.989 162.851-215.318 91.318 189.649 315.633-232.993 218.873-465.853-106.65-966.347-173.973-389.023 82.94 152.938 68.06 143.091 231.48-126.902 171-200.503-44.91-266.694 223.06 157.51 230.63 424.204 7.57 892.777-71.96 600.947 86.02-291.833 157.99-753.396-16.49-765.979 57.1-12.584 73.59 58.611 112.07 350 250';
+
+// const ROUTE_PATH =
+
+//   'M 800 110 s288.523 489.332-421.266 549.777c-159.465 13.58-259.244-150.702-12.996-312.581C608.837 185.319 1369.43 246.785 1401.36 400.336c23.58 113.423-425.531 264.483-236.338 331.51 209.038 74.059 285.398 52.835 25.989 162.851-215.318 91.318 189.649 315.633-232.993 218.873-465.853-106.65-966.347-173.973-389.023 82.94 152.938 68.06 143.091 231.48-126.902 171-200.503-44.91-266.694 223.06 157.51 230.63 424.204 7.57 892.777-71.96 600.947 86.02-291.833 157.99-753.396-16.49-765.979 57.1-12.584 73.59 58.611 112.07 350 250';
+
+const ROUTE_PATH = `
+  M 800 110
+  C 620 230, 320 260, 260 420
+  C 210 550, 560 660, 920 560
+  C 1180 485, 1380 440, 1320 580
+  C 1260 720, 1360 800, 1300 960
+  C 1220 1160, 420 960, 290 1180
+  C 180 1360, 560 1420, 780 1520
+  C 1020 1630, 1380 1660, 1290 1840
+  C 1200 2020, 960 1980, 820 2140
+`.replace(/\s+/g, ' ').trim();
+
 
 interface RouteScrollMapProps {
   onConnectClick?: () => void;
@@ -873,7 +918,9 @@ export default function RouteScrollMap({
 
   return (
     <section ref={rootRef} className="route-scroll-section">
-      <div className="route-bridge">
+
+      {/* <div className="route-bridge">
+
         <div className="route-bridge__card">
           <span className="route-bridge__eyebrow">01 — 07 CONNECT &amp; EXPLORE</span>
           <h2 className="route-bridge__title">
@@ -906,9 +953,13 @@ export default function RouteScrollMap({
             )}
           </div>
         </div>
-      </div>
 
+      </div> */}
+
+
+          <RouteBridge onStartExplore={handleStartExplore} />
       <div ref={scrollDistRef} id="scrollDist" />
+{/* ---------------------------------------------- */}
 
       <div ref={containerRef} id="container">
         <svg
@@ -928,7 +979,9 @@ export default function RouteScrollMap({
             d={ROUTE_PATH}
           />
 
-    <path id="line" fill="none" stroke="#585858" stroke-width="10" d="M 800 110 s288.523 489.332-421.266 549.777c-159.465 13.58-259.244-150.702-12.996-312.581C608.837 185.319 1369.43 246.785 1401.36 400.336c23.58 113.423-425.531 264.483-236.338 331.51 209.038 74.059 285.398 52.835 25.989 162.851-215.318 91.318 189.649 315.633-232.993 218.873-465.853-106.65-966.347-173.973-389.023 82.94 152.938 68.06 143.091 231.48-126.902 171-200.503-44.91-266.694 223.06 157.51 230.63 424.204 7.57 892.777-71.96 600.947 86.02-291.833 157.99-753.396-16.49-765.979 57.1-12.584 73.59 58.611 112.07 350 250"/>
+
+    {/* <path id="line" fill="none" stroke="#585858" stroke-width="10" d={ROUTE_PATH}/> */}
+
 
           <image
             ref={pointRef}
@@ -942,8 +995,10 @@ export default function RouteScrollMap({
           />
 
 
-          <text className="start" x="615" y="115">
-            START
+
+          <text className="start" x="415" y="115">
+           How You Can Book My Time?
+
           </text>
 
           {STOPS.map((stop) => (

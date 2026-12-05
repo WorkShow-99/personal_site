@@ -7,15 +7,9 @@ import AnimatedText from "./AnimatedText";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import HerooText from "./HerooText";
-import { useRef, useState,useLayoutEffect } from "react";
+import { useRef, useState, useLayoutEffect } from "react";
 import HerooFooter from "./HerooFooterProps";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {WaterWaveText} from "./water.tsx";
-import introSection from "./IntroSection/IntroSection";
-import IntroSection from "./IntroSection/IntroSection";
-
-
-import ScrollDrawingLine from "./Scroll_line/ScrollDrawingLine";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const SS = () => {
@@ -42,20 +36,6 @@ const rightTexts = [
 //   "I work across full-stack development, AI, robotics, and technology, always experimenting and learning by building.",
 // ];
 
-const leftTextsSecond = [
-  "I like taking a simple idea, figuring out how it could work, and then actually building it.",
-  "And when I'm not coding, I'm probably exploring something new, breaking something, or trying to make an idea a little better.",
-];
-
-// const rightTexts = [
-//   "I believe the best way to learn is to build.",
-//   "And the best projects usually start with curiosity.",
-// ];
-
-const rightTextsSecond = [
-  "Explore what I've built.",
-  "Or let's talk, collaborate, and build something together.",
-];
 
 
 useLayoutEffect(() => {

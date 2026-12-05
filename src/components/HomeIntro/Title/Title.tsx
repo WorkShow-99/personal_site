@@ -18,7 +18,9 @@ const headlines = [
 
 
 
-export default function AnimatedHeadline({ sectionReff }: { sectionReff: React.RefObject<HTMLElement> }) {
+
+export default function AnimatedHeadline() {
+
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -173,10 +175,10 @@ useGSAP(() => {
        
         {
           opacity: 1,
-          keyframes: [
-            { y: -5, rotateX: 100 },
-            { y: 0, rotateX: 0 },
-          ], // Overshoots, then settles at 0
+
+          y: 0,
+          rotateX: 0,
+
            scale:1,
           duration: 0.15,
           stagger: 0.095,
@@ -275,7 +277,7 @@ useGSAP(() => {
         >
         {headlines[index].split("").map((char, charIndex, letters) => {
             const center = (letters.length - 1) / 2;
-            const distance =
+
             center === 0 ? 0 : (charIndex - center) / center;
 
               const progress = charIndex / Math.max(letters.length - 1, 1);

@@ -44,20 +44,23 @@ useLayoutEffect(() => {
     const point = pointRef.current;
     const camera = cameraRef.current;
 
-    const journey = gsap.to(point, {
-      motionPath: {
-        path: routeRef.current,
-        align: routeRef.current,
-        alignOrigin: [0.5, 0.5],
-      },
 
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "+=3000",
-        scrub: 0.5,
-      },
-    });
+
+    // const journey = gsap.to(point, {
+    //   motionPath: {
+    //     path: routeRef.current,
+    //     align: routeRef.current,
+    //     alignOrigin: [0.5, 0.5],
+    //   },
+
+    //   scrollTrigger: {
+    //     trigger: containerRef.current,
+    //     start: "top top",
+    //     end: "+=3000",
+    //     scrub: 0.5,
+    //   },
+    // });
+
 
     const updateCamera = () => {
       const pointX = Number(gsap.getProperty(point, "x"));

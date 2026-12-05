@@ -1,16 +1,7 @@
 
 
-export interface RouteStopItem {
-  stepNumber: string;
-  label: string;
-  subtitle?: string;
-  description: string;
-  x: number;
-  y: number;
-  image: string;
-  canvas: StopCanvas;
-  isLast?: boolean;
-}
+
+
 
 export type StopCanvas =
   | "editorial"
@@ -20,6 +11,19 @@ export type StopCanvas =
   | "poster"
   | "technical"
   | "experimental";
+
+
+export interface RouteStopItem {
+  stepNumber: string;
+  label: string;
+  subtitle?: string;
+  description: string;
+  x: number;
+  y: number;
+  image: string;
+  isLast?: boolean;
+  canvas: StopCanvas;
+}
 
 // export interface RouteStopItem {
 //   stepNumber: string;
@@ -37,40 +41,43 @@ export type StopCanvas =
 //   isLast?: boolean;
 // }
 
-const stops: RouteStopItem[] = [
-  {
-    stepNumber: "01",
-    label: "Chat With Me",
-    description:
-      "Talk about life, tech, random ideas, or whatever is on your mind.",
-    x: 800,
-    y: 110,
-    image: "/images/chat.png",
-    canvas: "editorial",
-  },
 
-  {
-    stepNumber: "02",
-    label: "Grab a Coffee",
-    description:
-      "Sit down, have a coffee, and actually get to know each other.",
-    x: 1400,
-    y: 400,
-    image: "/images/coffee.png",
-    canvas: "organic",
-  },
 
-  {
-    stepNumber: "03",
-    label: "Hang Out",
-    description:
-      "Go out, walk around, explore, shop, or simply spend some time together.",
-    x: 1380,
-    y: 820,
-    image: "/images/hangout.png",
-    canvas: "circle",
-  },
-];
+// const stops: RouteStopItem[] = [
+//   {
+//     stepNumber: "01",
+//     label: "Chat With Me",
+//     description:
+//       "Talk about life, tech, random ideas, or whatever is on your mind.",
+//     x: 800,
+//     y: 110,
+//     image: "/images/chat.png",
+//     canvas: "editorial",
+//   },
+
+//   {
+//     stepNumber: "02",
+//     label: "Grab a Coffee",
+//     description:
+//       "Sit down, have a coffee, and actually get to know each other.",
+//     x: 1400,
+//     y: 400,
+//     image: "/images/coffee.png",
+//     canvas: "organic",
+//   },
+
+//   {
+//     stepNumber: "03",
+//     label: "Hang Out",
+//     description:
+//       "Go out, walk around, explore, shop, or simply spend some time together.",
+//     x: 1380,
+//     y: 820,
+//     image: "/images/hangout.png",
+//     canvas: "circle",
+//   },
+// ];
+
 
 interface RouteStopProps {
   stop: RouteStopItem;
