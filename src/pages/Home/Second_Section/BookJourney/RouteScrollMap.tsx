@@ -693,7 +693,7 @@ interface RouteScrollMapProps {
 }
 
 export default function RouteScrollMap({
-  onConnectClick,
+  
   onStopSelect,
 }: RouteScrollMapProps) {
   const rootRef = useRef<HTMLElement>(null);
