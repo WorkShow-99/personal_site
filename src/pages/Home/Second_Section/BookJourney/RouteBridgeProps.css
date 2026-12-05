@@ -127,6 +127,22 @@
     white-space: nowrap;
 
 }
+
+.book-time-left-inner {
+  padding-top: 32vh;
+  will-change: transform;
+  background: #360404;
+  padding-top: 4rem;
+  padding-bottom: 1rem;
+  padding-left: 1rem;
+  background: #cb4608;
+  border-radius: 8px;
+  color: #ffffff;
+  
+ 
+
+}
+
   .book-time-intro {
     margin-bottom: 6rem;
   }
@@ -141,6 +157,7 @@
   .book-time-left-inner {
     padding-top: 0;
   z-index: 10;
+  padding-top: 2rem;
 
 
   }
@@ -152,7 +169,7 @@
   }
 
   .story-block {
-    min-height: 17vh;
+    min-height: 27vh;
   z-index: 1;
 
   }

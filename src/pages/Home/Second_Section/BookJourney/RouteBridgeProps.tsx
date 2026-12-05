@@ -304,13 +304,13 @@ function RouteBridge(_props: RouteBridgeProps) {
       text,
       {
         x: 0,
-        y: 100,
+        y: 50,
         opacity: 1,
         filter: "blur(0px)",
       },
       {
         x: 0,
-        y:-300,
+        y:-50,
         opacity: 0.3,
         filter: "blur(4px)",
         ease: "none",

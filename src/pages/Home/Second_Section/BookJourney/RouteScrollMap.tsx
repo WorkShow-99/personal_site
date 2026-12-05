@@ -552,7 +552,7 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
 const STAGGER_TIMES = [0.125, 0.305, 0.390, 0.560, 0.625, 0.815, 0.98];
 
-const SCROLL_DIST = 20;
+const SCROLL_DIST = 36;
 
 const MAP_BASE_WIDTH = 1600;
 const MAP_BASE_HEIGHT = 2250;
@@ -640,13 +640,13 @@ const STOPS: RouteStopItem[] = [
   },
   {
     stepNumber: '06',
-    label: 'BUILD TOGETHER',
-    subtitle: 'MEET TOGETHER',
+    label: 'let\'s Go For A Ride',
+    subtitle: 'Ride Together',
     description:
-      "Have an idea? Let's create something — a website, robot, AI project, or something completely random.",
+      "Let's go for a bike ride, explore somewhere new, and enjoy the journey together.",
     x: 1290,
     y: 1840,
-    image: '/images/meet.png',
+    image: '/images/ride2.png',
 
     canvas: 'organic',
 
@@ -746,7 +746,7 @@ export default function RouteScrollMap({
       };
 
       gsap.set(pointEl, {
-        rotation: -37,
+        rotation: 45,
   svgOrigin: `${START_X} ${START_Y - POINT_SIZE / 2 + POINT_SIZE * WHEEL_ALIGN_Y}`,
       });
 
@@ -997,7 +997,7 @@ export default function RouteScrollMap({
 
 
           <text className="start" x="415" y="115">
-           How You Can Book My Time?
+           So lets Meet and Explore.
 
           </text>
 
