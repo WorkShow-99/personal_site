@@ -31,8 +31,6 @@ function App() {
   return (
     <SmoothScroll>
       <AppRoutes />
-
-
     </SmoothScroll>
   );
 }
