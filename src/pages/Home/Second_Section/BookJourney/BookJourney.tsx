@@ -102,7 +102,7 @@ useLayoutEffect(() => {
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
-        end: "+=3000",
+        end: "+=6000",
         scrub: 0.5,
       },
     });

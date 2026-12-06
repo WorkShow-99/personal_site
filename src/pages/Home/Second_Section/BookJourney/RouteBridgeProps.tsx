@@ -317,7 +317,7 @@ function RouteBridge(_props: RouteBridgeProps) {
         scrollTrigger: {
           trigger: block,
           start: "top 50%",
-          end: "top 40%",
+          end: "+=200",
           scrub: 0.9,
 
           invalidateOnRefresh: true,

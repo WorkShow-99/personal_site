@@ -1,7 +1,7 @@
 import axios from "axios";
 import { getAccessToken, setAccessToken } from "./tokenStore";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "/api"; // Adjust this to your backend API URL if needed
 
 const api = axios.create({
   baseURL: API_URL,

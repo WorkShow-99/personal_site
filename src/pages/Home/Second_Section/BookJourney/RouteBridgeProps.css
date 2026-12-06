@@ -86,7 +86,7 @@
 }
 
 .story-block {
-  min-height: 36vh;
+  min-height: 40vh;
   display: flex;
   align-items: center;
   z-index: 1;
@@ -125,6 +125,13 @@
     line-height: 1.5;
     text-transform: uppercase;
     white-space: nowrap;
+
+}
+
+.book-time-left {
+  position: relative;
+  top: -25%;
+   
 
 }
 
@@ -169,7 +176,7 @@
   }
 
   .story-block {
-    min-height: 27vh;
+    min-height: 30vh;
   z-index: 1;
 
   }
