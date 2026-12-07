@@ -8,11 +8,11 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 import "./Home.css"
-import Header from "./Heading/Heading";
 
 
 
-import MenuLayer from "./MenuOptions/MenuLayer/MenuLayer";
+
+
 import HomeIntro from "../../components/HomeIntro/HomeIntro";
 
 import IntroSection from "./Second_Section/IntroSection/IntroSection";

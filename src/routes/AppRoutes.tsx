@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import Home from "../pages/Home/Home";
 
-import Services from "../pages/Services/Services";
+
 import Portfolio from "../pages/Portfolio/Portfolio";
 import Contact from "../pages/Contact/Contact";
 import NotFound from "../pages/NotFound/NotFound";
