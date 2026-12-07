@@ -38,18 +38,18 @@ function handleMenuToggle() {
     <main className="home-page bg-[#f6f9ed] relative overflow-hidden" ref={homeRef}>
 
 
-       <Header layer_handler={handleMenuToggle} menuOpen={isOpen} />
+      <Header layer_handler={handleMenuToggle} menuOpen={isOpen} />
       <MenuLayer variant="overlay"  isOnePage={isOpen}  setisOnePage={setIsOpen} />
 
       <HomeIntro />
 
       <IntroSection />
-       <TextScrollReveal />
+      <TextScrollReveal />
       <RouteScrollMap />
 
 
 
-        <SS></SS>
+        {/* <SS></SS> */}
      
 
 

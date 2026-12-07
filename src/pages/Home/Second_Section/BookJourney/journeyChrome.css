@@ -1,0 +1,734 @@
+/* =====================================================================
+   journeyChrome.css — end-of-route dock + progress HUD
+   Matches the comic-card look in RouteScrollMap.css
+   (cream #faf8f3, 3px #111 borders, hard offset shadows, orange accent).
+===================================================================== */
+
+/* ---------------------------------------------------------------
+   END-OF-ROUTE DOCK
+   Hidden by default; GSAP animates it in (autoAlpha + yPercent).
+   Centred with auto margins (not transforms) so GSAP owns transform.
+---------------------------------------------------------------- */
+.journey-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  box-sizing: border-box;
+  width: min(94vw, 1120px);
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+  padding: 12px 14px 12px 22px;
+
+  background: #faf8f3;
+  border: 3px solid #111;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #111;
+
+  font-family: "Signika Negative", system-ui, -apple-system, sans-serif;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.journey-dock__burst {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.journey-dock__dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.journey-dock__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+}
+
+.journey-dock__eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #e11d48;
+}
+
+.journey-dock__title {
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.journey-dock__links {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-dock__link,
+.journey-dock__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  border: 2px solid #111;
+  border-radius: 999px;
+  color: #111;
+  font-family: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  /* NEVER transition `transform` here: GSAP animates transforms on these
+     elements and a CSS transition fights it (they get stuck mid-animation).
+     The hover "lift" uses top/left instead. */
+  position: relative;
+  top: 0;
+  left: 0;
+  transition: top 0.15s ease, left 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease, color 0.15s ease;
+}
+
+.journey-dock__link {
+  padding: 8px 13px;
+  font-size: 14px;
+  background: transparent;
+}
+
+.journey-dock__link:hover,
+.journey-dock__link:focus-visible {
+  background: #ff5405;
+  color: #fff;
+  top: -2px;
+  left: -1px;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.journey-dock__link--ghost {
+  border-style: dashed;
+}
+
+.journey-dock__actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.journey-dock__btn {
+  padding: 11px 16px;
+  font-size: 14px;
+  background: transparent;
+}
+
+.journey-dock__btn--chat:hover {
+  background: #111;
+  color: #faf8f3;
+}
+
+.journey-dock__btn--book {
+  background: #d4f56a;
+}
+
+.journey-dock__btn--book:hover,
+.journey-dock__btn--book:focus-visible {
+  top: -2px;
+  left: -1px;
+  box-shadow: 3px 3px 0 #111;
+}
+
+/* attention pulse on the main CTA while the dock is open (box-shadow only,
+   so it never fights GSAP's transforms) */
+.journey-dock[data-open="true"] .journey-dock__btn--book {
+  animation: journeyGlow 1.8s ease-out 1.2s infinite;
+}
+
+@keyframes journeyGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 84, 5, 0.55);
+  }
+  60% {
+    box-shadow: 0 0 0 12px rgba(255, 84, 5, 0);
+  }
+}
+
+/* ---- Tablet / phone: becomes a compact bottom sheet ---- */
+@media (max-width: 1180px) {
+  .journey-dock {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: min(calc(100vw - 20px), 760px);
+    padding: 14px;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #111;
+  }
+
+  .journey-dock__intro {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .journey-dock__title {
+    font-size: 24px;
+  }
+
+  .journey-dock__links {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .journey-dock__link {
+    width: 100%;
+    padding: 9px 6px;
+    font-size: 13px;
+  }
+
+  .journey-dock__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .journey-dock__btn {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-dock__links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* short landscape phones: drop the heading to save height */
+@media (max-height: 520px) and (max-width: 900px) {
+  .journey-dock__intro {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-dock[data-open="true"] .journey-dock__btn--book {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   PROGRESS HUD  (bottom bar + "03 / 07 · LABEL" counter)
+---------------------------------------------------------------- */
+.route-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.route-hud__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(17, 17, 17, 0.12);
+}
+
+.route-hud__bar > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ff5405;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.route-hud__count {
+  position: absolute;
+  left: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #faf8f3;
+  border: 2px solid #111;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #111;
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  line-height: 1;
+  color: #111;
+}
+
+.route-hud__num {
+  color: #e11d48;
+}
+
+.route-hud__of {
+  opacity: 0.45;
+}
+
+.route-hud__label {
+  display: inline-block;
+  max-width: 190px;
+  overflow: hidden; /* masks the label slide */
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.route-hud__label > span {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .route-hud__count {
+    left: 10px;
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+
+  .route-hud__label {
+    display: none; /* number only on phones */
+  }
+}
+
+
+/* =====================================================================
+   journeyChrome.css — end-of-route FOOTER + progress HUD
+
+   NOTE: never put a CSS `transition` on `transform` for elements GSAP
+   animates; they fight and the GSAP animation gets stuck. Hover effects
+   below use colour / top / left only.
+===================================================================== */
+
+/* ---------------------------------------------------------------
+   END-OF-ROUTE FOOTER
+   Full-width dark panel that slides up from the bottom edge.
+   Hidden by default; GSAP animates autoAlpha + yPercent.
+---------------------------------------------------------------- */
+.journey-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.4vh, 28px);
+  max-height: 92vh;
+  padding: clamp(20px, 3.4vh, 40px) clamp(18px, 4.5vw, 64px)
+    calc(14px + env(safe-area-inset-bottom, 0px));
+
+  background: #111;
+  color: #faf8f3;
+  border-top: 4px solid #ff5405;
+  border-radius: clamp(18px, 2.4vw, 32px) clamp(18px, 2.4vw, 32px) 0 0;
+
+  font-family: "Signika Negative", system-ui, -apple-system, sans-serif;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.journey-footer__burst {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.journey-footer__dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.journey-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 64px);
+}
+
+.journey-footer__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(10px, 1.8vh, 18px);
+}
+
+.journey-footer__eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff5405;
+}
+
+.journey-footer__headline {
+  margin: 0;
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+  font-size: clamp(2.1rem, min(5.4vw, 9vh), 5.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* each line is a mask; the inner span slides up through it */
+.journey-footer__line {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  vertical-align: top;
+}
+
+.journey-footer__line > span {
+  display: inline-block;
+}
+
+.journey-footer__line:last-child {
+  display: block; /* "happen." always on its own line */
+}
+
+.journey-footer__headline em {
+  font-style: normal;
+  color: #ff5405;
+}
+
+/* ---- buttons ---- */
+.journey-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.journey-footer__btn {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 13px 22px;
+  border: 2px solid #faf8f3;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: top 0.15s ease, left 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease, color 0.15s ease;
+}
+
+.journey-footer__btn--book {
+  background: #d4f56a;
+  border-color: #d4f56a;
+  color: #111;
+}
+
+.journey-footer__btn--chat {
+  background: transparent;
+  color: #faf8f3;
+}
+
+.journey-footer__btn:hover,
+.journey-footer__btn:focus-visible {
+  top: -2px;
+  left: -1px;
+  box-shadow: 3px 3px 0 #ff5405;
+}
+
+.journey-footer__btn--chat:hover {
+  background: #faf8f3;
+  color: #111;
+}
+
+/* attention pulse on the main CTA while the footer is open
+   (box-shadow only, so it never fights GSAP's transforms) */
+.journey-footer[data-open="true"] .journey-footer__btn--book {
+  animation: journeyGlow 1.8s ease-out 1.4s infinite;
+}
+
+@keyframes journeyGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 245, 106, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 0 12px rgba(212, 245, 106, 0);
+  }
+}
+
+/* ---- link columns ---- */
+.journey-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.journey-footer__col h3 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250, 248, 243, 0.45);
+}
+
+.journey-footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-footer__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  color: #faf8f3;
+  cursor: pointer;
+  background-image: linear-gradient(#ff5405, #ff5405);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+  transition: color 0.2s ease, background-size 0.25s ease;
+}
+
+.journey-footer__link:hover,
+.journey-footer__link:focus-visible {
+  color: #ff5405;
+  background-size: 100% 2px;
+}
+
+/* ---- bottom row ---- */
+.journey-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(250, 248, 243, 0.18);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(250, 248, 243, 0.6);
+}
+
+.journey-footer__domain {
+  flex: 1;
+  text-align: center;
+}
+
+.journey-footer__top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #faf8f3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.journey-footer__top-btn:hover {
+  color: #ff5405;
+}
+
+/* ---- Tablet & phone: stack ---- */
+@media (max-width: 900px) {
+  .journey-footer__top {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 18px;
+  }
+
+  .journey-footer__headline {
+    font-size: clamp(2rem, min(10.5vw, 7.2vh), 3.4rem);
+  }
+
+  .journey-footer__line {
+    display: block; /* three stacked lines */
+  }
+
+  .journey-footer__actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .journey-footer__btn {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .journey-footer__link {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .journey-footer__domain {
+    display: none;
+  }
+  .journey-footer__bottom {
+    justify-content: space-between;
+  }
+}
+
+/* short landscape phones: keep it to headline + buttons + bottom row */
+@media (max-height: 560px) {
+  .journey-footer__cols,
+  .journey-footer__eyebrow {
+    display: none;
+  }
+  .journey-footer__top {
+    grid-template-columns: 1fr;
+  }
+  .journey-footer__headline {
+    font-size: clamp(1.6rem, 9vh, 2.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-footer[data-open="true"] .journey-footer__btn--book {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   PROGRESS HUD  (bottom bar + "03 / 07 · LABEL" counter)
+---------------------------------------------------------------- */
+.route-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.route-hud__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(17, 17, 17, 0.12);
+}
+
+.route-hud__bar > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ff5405;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.route-hud__count {
+  position: absolute;
+  left: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #faf8f3;
+  border: 2px solid #111;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #111;
+  font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  line-height: 1;
+  color: #111;
+}
+
+.route-hud__num {
+  color: #e11d48;
+}
+
+.route-hud__of {
+  opacity: 0.45;
+}
+
+.route-hud__label {
+  display: inline-block;
+  max-width: 190px;
+  overflow: hidden; /* masks the label slide */
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.route-hud__label > span {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .route-hud__count {
+    left: 10px;
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+
+  .route-hud__label {
+    display: none; /* number only on phones */
+  }
+}

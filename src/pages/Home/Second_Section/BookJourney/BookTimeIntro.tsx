@@ -1,12 +1,9 @@
-import { useRef, useLayoutEffect } from "react";
+import { Fragment, useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./BookTimeIntro.css";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const SCRAMBLE_CHARS =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
 const MARQUEE_ITEMS = [
   "TIME",
@@ -29,26 +26,26 @@ const MARQUEE_ITEMS = [
   "ψιχουλα",
 ];
 
-function randomChar() {
-  return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-}
+const COPY =
+  "And we can go out, hang out, talk, explore, or just do something interesting together.";
+const WORDS = COPY.split(" ");
 
-function renderScrambledWord(targetWord: string, progress: number) {
-  const clamped = Math.max(0, Math.min(1, progress));
-  const revealCount = Math.floor(clamped * targetWord.length);
-  let out = "";
+/**
+ * Pills are little stickers that pop in over the text.
+ * `word` = index of the word they attach to (see WORDS above),
+ * `rotate` = final tilt in degrees, `dy` = vertical offset in word-heights.
+ */
+const PILLS = [
+  { label: "Bike rides", word: 4, rotate: -8, dy: -0.55 },
+  { label: "Chess, anyone?", word: 8, rotate: 6, dy: 0.6 },
+  { label: "Coffee? Always.", word: 13, rotate: -5, dy: -0.5 },
+];
 
-  for (let i = 0; i < targetWord.length; i++) {
-    const ch = targetWord[i];
-    if (clamped >= 1 || i < revealCount || !/[a-zA-Z0-9]/.test(ch)) {
-      out += ch;
-    } else {
-      out += randomChar();
-    }
-  }
-
-  return out;
-}
+// timing inside the master timeline (1 unit = 1 "scroll beat", scrubbed)
+const HIGHLIGHT_DUR = 1;
+const COPY_START = 1.1;
+const WORD_STAGGER = 0.12;
+const WORD_DUR = 1;
 
 export default function BookTimeIntro() {
   const introRef = useRef<HTMLDivElement>(null);
@@ -58,137 +55,54 @@ export default function BookTimeIntro() {
     if (!introEl) return;
 
     const ctx = gsap.context(() => {
-      const highlightSpan = introEl.querySelector<HTMLElement>("h2 span");
-      const copyEl = introEl.querySelector<HTMLParagraphElement>("p.intro-copy");
+      const heading = introEl.querySelector<HTMLElement>("h2");
+      const highlight = introEl.querySelector<HTMLElement>("h2 span");
+      const copyEl = introEl.querySelector<HTMLElement>(".intro-copy");
+      const marqueeWrap = introEl.querySelector<HTMLElement>(".wrapper");
+      const words = gsap.utils.toArray<HTMLElement>(".wave-word", introEl);
+      const pills = gsap.utils.toArray<HTMLElement>(".wave-pill", introEl);
+      if (!heading || !highlight || !copyEl) return;
 
-      if (highlightSpan) {
-        const mm = gsap.matchMedia();
+      // Colours come from CSS variables so you restyle in CSS, not here.
+      const cs = getComputedStyle(copyEl);
+      const read = (name: string, fallback: string) =>
+        cs.getPropertyValue(name).trim() || fallback;
+      const colors = {
+        hot: read("--wave-hot", "#ff4d12"),
+        deep: read("--wave-deep", "#5a1a08"),
+        final: read("--wave-final", cs.color),
+      };
 
-        mm.add("(min-width: 901px)", () => {
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: introEl,
-              start: "top 15%",
-              end: () => `+=${Math.max(1500, window.innerHeight * 1.9)}`,
-              scrub: 1,
-              pin: introEl,
-              pinSpacing: true,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          tl.fromTo(
-            highlightSpan,
-            { backgroundSize: "0% 100%" },
-            { backgroundSize: "100% 100%", duration: 1, ease: "none" }
-          );
-        });
-
-        mm.add("(max-width: 900px)", () => {
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: introEl,
-              start: "top 18%",
-              end: () => `+=${Math.max(1100, window.innerHeight * 1.5)}`,
-              scrub: 1,
-              pin: introEl,
-              pinSpacing: true,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          tl.fromTo(
-            highlightSpan,
-            { backgroundSize: "0% 100%" },
-            { backgroundSize: "100% 100%", duration: 1, ease: "none" }
-          );
-        });
-      }
-
-      if (copyEl) {
-        const rawText = (copyEl.dataset.originalText || copyEl.textContent || "")
-          .replace(/\s+/g, " ")
-          .trim();
-        copyEl.dataset.originalText = rawText;
-
-        const words = rawText.split(" ");
-        copyEl.innerHTML = words
-          .map(
-            (word, idx) =>
-              `<span class="scramble-word" data-word="${word.replace(
-                /"/g,
-                "&quot;"
-              )}">${
-                idx > 0 ? " " : ""
-              }<span class="scramble-word__inner">${word}</span></span>`
-          )
-          .join("");
-
-        const wordInners = gsap.utils.toArray<HTMLElement>(
-          ".scramble-word__inner",
-          copyEl
-        );
-
-        wordInners.forEach((el) => {
-          const targetWord = el.parentElement?.dataset.word || "";
-          el.textContent = targetWord;
-          gsap.set(el, { opacity: 0.25 });
-        });
-
-        const wordTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: introEl,
-            start: "top 85%",
-            end: "bottom -5%",
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        wordInners.forEach((el) => {
-          const targetWord = el.parentElement?.dataset.word || "";
-          const state = { progress: 0 };
-
-          wordTl.to(state, {
-            progress: 1,
-            duration: 1,
-            ease: "none",
-            onUpdate: () => {
-              const p = state.progress;
-              if (p <= 0.01) {
-                el.textContent = targetWord;
-                gsap.set(el, { opacity: 0.55 });
-              } else if (p >= 0.99) {
-                el.textContent = targetWord;
-                gsap.set(el, { opacity: 1 });
-              } else {
-                el.textContent = renderScrambledWord(targetWord, p);
-                gsap.set(el, { opacity: 0.55 + p * 0.45 });
-              }
-            },
+      // Pills are absolutely positioned, so measure the word they belong to.
+      const placePills = () => {
+        pills.forEach((pill, i) => {
+          const cfg = PILLS[i];
+          const w = words[cfg.word];
+          if (!w) return;
+          gsap.set(pill, {
+            left: w.offsetLeft + w.offsetWidth / 2,
+            top: w.offsetTop + w.offsetHeight * (0.5 + cfg.dy),
           });
         });
-      }
+      };
 
+      // ---- Marquee (your original logic, now returns its tween) ----------
       function initMarquee(boxWidth: number, time: number) {
-        const boxElement = gsap.utils.toArray<HTMLElement>(".box", introEl);
+        const boxElement = gsap.utils.toArray<HTMLElement>(".box", introEl!);
         const boxLength = boxElement.length;
-        if (!boxLength) return;
+        if (!boxLength) return null;
 
         const wrapperWidth = boxWidth * boxLength;
         const windowWidth = window.innerWidth;
         const parentEl = boxElement[0].parentElement as HTMLElement | null;
-
-        if (parentEl) {
-          gsap.set(parentEl, { left: `${-boxWidth}px` });
-        }
+        if (parentEl) gsap.set(parentEl, { left: `${-boxWidth}px` });
 
         gsap.set(boxElement, {
           width: `${boxWidth}px`,
           x: (i: number) => i * boxWidth,
         });
 
-        gsap.to(boxElement, {
+        return gsap.to(boxElement, {
           duration: time,
           ease: "none",
           x: `-=${wrapperWidth}`,
@@ -205,17 +119,176 @@ export default function BookTimeIntro() {
           repeat: -1,
         });
       }
+      const marquee = initMarquee(190, 27);
 
-      initMarquee(190, 27);
+      // ---- Breakpoints + reduced motion in ONE matchMedia ---------------
+      const mm = gsap.matchMedia();
+    //   mm.add(
+    //     {
+    //       desktop: "(min-width: 901px)",
+    //       reduce: "(prefers-reduced-motion: reduce)",
+    //     },
+
+    mm.add(
+  {
+    desktop: "(min-width: 901px)",
+    mobile: "(max-width: 900px)",        // <-- add this line
+    reduce: "(prefers-reduced-motion: reduce)",
+  },
+        (c) => {
+          const { desktop, reduce } = c.conditions as {
+            desktop: boolean;
+            reduce: boolean;
+          };
+
+          gsap.set(pills, { xPercent: -50, yPercent: -50 });
+          placePills();
+          ScrollTrigger.addEventListener("refresh", placePills);
+          const cleanups: Array<() => void> = [
+            () => ScrollTrigger.removeEventListener("refresh", placePills),
+          ];
+
+          // Reduced motion: show the finished state, no scrubbing / pinning.
+          if (reduce) {
+            gsap.set(highlight, { backgroundSize: "100% 100%" });
+            gsap.set(words, { color: colors.final });
+            pills.forEach((p, i) =>
+              gsap.set(p, { scale: 1, opacity: 1, rotation: PILLS[i].rotate })
+            );
+            marquee?.pause();
+            cleanups.push(() => marquee?.play());
+            return () => cleanups.forEach((fn) => fn());
+          }
+
+          // 1) MASTER TIMELINE — pinned, scrubbed.
+          //    highlight fill -> word colour wave -> pills pop in -> short hold
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: introEl,
+              start: desktop ? "top 15%" : "top 18%",
+              end: () =>
+                `+=${
+                  desktop
+                    ? Math.max(4200, window.innerHeight * 3.6)
+                    : Math.max(2600, window.innerHeight * 2.4)
+                }`,
+              scrub: 1,
+              pin: introEl,
+              pinSpacing: true,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          tl.fromTo(
+            highlight,
+            { backgroundSize: "0% 100%" },
+            { backgroundSize: "100% 100%", duration: HIGHLIGHT_DUR, ease: "none" }
+          );
+
+          words.forEach((word, i) => {
+            const at = COPY_START + i * WORD_STAGGER;
+            // colour travels: dim -> hot orange -> deep brown -> final
+            tl.to(
+              word,
+              {
+                keyframes: [
+                  { color: colors.hot, duration: WORD_DUR * 0.35 },
+                  { color: colors.deep, duration: WORD_DUR * 0.3 },
+                  { color: colors.final, duration: WORD_DUR * 0.35 },
+                ],
+                easeEach: "none",
+              },
+              at
+            );
+            // each word also settles up into place
+            tl.fromTo(
+              word,
+              { y: 14 },
+              { y: 0, duration: 0.5, ease: "power2.out" },
+              at
+            );
+          });
+
+          pills.forEach((pill, i) => {
+            const cfg = PILLS[i];
+            tl.fromTo(
+              pill,
+              { scale: 0, opacity: 0, rotation: cfg.rotate - 22 },
+              {
+                scale: 1,
+                opacity: 1,
+                rotation: cfg.rotate,
+                duration: 0.5,
+                ease: "back.out(2.4)",
+              },
+              COPY_START + cfg.word * WORD_STAGGER + 0.35
+            );
+          });
+
+          // hold the finished sentence on screen for a beat before unpinning
+          tl.to({}, { duration: 0.5 });
+
+          // 2) Entrance for heading + marquee (plays once on arrival, not scrubbed)
+          gsap.fromTo(
+            heading,
+            { yPercent: 40, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 1.1,
+              ease: "power4.out",
+              scrollTrigger: {
+                trigger: introEl,
+                start: "top 80%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+
+          // 3) Marquee reacts to scroll speed: speeds up and skews, then settles
+          if (marquee && marqueeWrap) {
+            const skewTo = gsap.quickTo(marqueeWrap, "skewX", {
+              duration: 0.5,
+              ease: "power3",
+            });
+            const settle = gsap
+              .delayedCall(0.15, () => {
+                skewTo(0);
+                gsap.to(marquee, {
+                  timeScale: 1,
+                  duration: 0.8,
+                  ease: "power2.out",
+                  overwrite: true,
+                });
+              })
+              .pause();
+
+            ScrollTrigger.create({
+              start: 0,
+              end: "max",
+              onUpdate: (self) => {
+                const v = self.getVelocity();
+                skewTo(gsap.utils.clamp(-8, 8, -v / 350));
+                marquee.timeScale(gsap.utils.clamp(1, 8, 1 + Math.abs(v) / 400));
+                settle.restart(true);
+              },
+            });
+
+            cleanups.push(() => {
+              settle.kill();
+              marquee.timeScale(1);
+              gsap.set(marqueeWrap, { clearProps: "skewX" });
+            });
+          }
+
+          return () => cleanups.forEach((fn) => fn());
+        }
+      );
+
+      return () => mm.revert();
     }, introRef);
 
-    return () => {
-      const copyEl = introEl.querySelector<HTMLParagraphElement>("p.intro-copy");
-      if (copyEl?.dataset.originalText) {
-        copyEl.textContent = copyEl.dataset.originalText;
-      }
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -223,9 +296,19 @@ export default function BookTimeIntro() {
       <h2>
         YOU CAN <span>BOOK MY TIME.</span>
       </h2>
+
       <p className="intro-copy">
-        And we can go out, hang out, talk, explore,
-        or just do something interesting together.
+        {WORDS.map((word, i) => (
+          <Fragment key={i}>
+            {i > 0 && " "}
+            <span className="wave-word">{word}</span>
+          </Fragment>
+        ))}
+        {PILLS.map((pill) => (
+          <span key={pill.label} className="wave-pill" aria-hidden="true">
+            {pill.label}
+          </span>
+        ))}
       </p>
 
       <div className="wrapper">

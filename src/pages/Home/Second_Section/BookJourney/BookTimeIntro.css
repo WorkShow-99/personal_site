@@ -1,63 +1,34 @@
+/* =====================================================================
+   BookTimeIntro.css  (full replacement)
+
+   The whole section is PINNED while you scroll, so it must fit inside the
+   viewport. Every size below is therefore capped with BOTH vw and vh:
+   min(Xvw, Yvh) = "as big as the width allows, but never so tall that the
+   section overflows the screen".
+===================================================================== */
+
 .book-time-intro {
   position: relative;
   max-width: 1120px;
   width: 100%;
+  margin-left: 1%;
+  margin-right: 0;
   margin-bottom: clamp(5rem, 12vw, 13rem);
-  /* padding: clamp(1rem, 2.5vw, 2rem) 0; */
+  padding-top: clamp(1rem, 4vh, 3rem); /* was 100px: too tall for a pinned block */
   color: #3333f7;
-  padding-top: 100px;
 }
 
-/* .book-time-intro::after {
-  content: "";
-  display: block;
-  width: clamp(64px, 12vw, 140px);
-  height: 4px;
-  margin-top: clamp(2rem, 4vw, 3.25rem);
-  background: #b91230;
-  border-radius: 999px;
-} */
-
+/* ---------- Heading ---------- */
 .book-time-intro h2 {
   margin: 0;
   font-family: "Anton", "Bebas Neue", "Oswald", sans-serif;
-  font-size: clamp(3.25rem, 8.8vw, 9.5rem);
-  line-height: 0.90;
+  font-size: min(8.8vw, 14vh);
+  line-height: 0.9;
   font-weight: 900;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #111111;
+  color: #111;
   will-change: transform, opacity;
-}
-
-.book-time-intro p {
-  width: 100%;
-  max-width: none;
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
-  font-family: "Signika Negative", system-ui, -apple-system, sans-serif;
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-  line-height: 1.55;
-  font-weight: 400;
-  color: #3f3f46;
-  will-change: transform, opacity;
-}
-
-/* Mobile & narrow screens */
-@media (max-width: 900px) {
-  .book-time-intro {
-    margin-bottom: clamp(3.5rem, 10vw, 6rem);
-  }
-
-  .book-time-intro h2 {
-    font-size: clamp(2.75rem, 12vw, 4.5rem);
-    line-height: 0.92;
-    letter-spacing: 0.03em;
-  }
-
-  .book-time-intro p {
-    font-size: clamp(1rem, 4vw, 1.15rem);
-    line-height: 1.5;
-  }
 }
 
 .book-time-intro h2 span {
@@ -70,50 +41,142 @@
   will-change: background-size;
 }
 
-/* Full-width marquee anchored at the bottom center of .book-time-intro */
+/* ---------- Colour-wave paragraph ---------- */
+.book-time-intro .intro-copy {
+  /* wave palette: dim -> hot -> deep -> final */
+  --wave-dim: #f7a58c;
+  --wave-hot: #ff4d12;
+  --wave-deep: #5a1a08;
+  --wave-final: #111; /* same as the heading */
+
+  position: relative; /* pills are positioned against this */
+  width: 100%;
+  max-width: 17em;
+  margin: clamp(1rem, 3vh, 2.25rem) auto 0;
+  font-family: "Signika Negative", system-ui, -apple-system, sans-serif;
+  font-size: min(8.2vw, 7.2vh);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--wave-final);
+}
+
+.book-time-intro .wave-word {
+  display: inline-block; /* lets GSAP move each word on y */
+  color: var(--wave-dim);
+  will-change: color, transform;
+}
+
+.book-time-intro .wave-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  background: var(--wave-hot);
+  color: #fff;
+  font-size: clamp(0.7rem, 1.25vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(255, 77, 18, 0.28);
+  will-change: transform, opacity;
+}
+
+/* ---------- Marquee (one rule instead of three) ---------- */
 .book-time-intro .wrapper {
   position: relative;
   left: 50%;
   width: 120vw;
-  max-width: 150vw;
-  height: 65px;
-  margin-left: 50vw;
-  margin-right: 10vw;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  background: #801515;
+  max-width: none;
+  height: clamp(64px, 10vh, 95px);
+  margin-left: -41vw;
+  margin-right: -30vw;
+  margin-top: clamp(4rem, 3.5vh, 3rem);
+  background: #0c0c0c;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .book-time-intro .boxes {
   position: relative;
   width: 100%;
-  height: 65px;
+  height: 100%;
 }
 
 .book-time-intro .box {
   position: absolute;
   top: 0;
   left: 0;
-  height: 95px;
+  height: 100%;
   background: transparent;
-  font-size: 30px;
-  line-height: 95px;
+  font-size: clamp(22px, 4vh, 30px);
+  line-height: clamp(64px, 10vh, 95px); /* keep equal to .wrapper height */
   text-align: center;
   color: #fff;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.book-time-intro .wrapper {
-  position: relative;
-  left: 50%;
-  width: 120vw;
-  max-width: none;
-  height: 95px;
-  margin-left: -41vw;
-  margin-right: -30vw;
-  margin-top: clamp(2.5rem, 5vw, 9rem);
-  background: #0c0c0c;
-  overflow: hidden;
-  box-sizing: border-box;
+/* ---------- Mobile & narrow screens ---------- */
+@media (max-width: 900px) {
+  .book-time-intro {
+    margin-bottom: clamp(3.5rem, 6vw, 4rem);
+    padding-top: clamp(0.75rem, 3vh, 2rem);
+    text-align: center;
+  }
+
+  .book-time-intro h2 {
+    font-size: min(12vw, 10vh);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    align-items: center;
+  }
+
+  .book-time-intro .intro-copy {
+    max-width: 94%;
+    font-size: min(7.4vw, 4.8vh);
+    line-height: 1.12;
+    
+  }
+
+  .book-time-intro .wave-pill {
+    font-size: 0.68rem;
+  }
+
+  .book-time-intro .wrapper {
+    height: 64px;
+    margin-top: clamp(10rem, 3vh, 2rem);
+  height: clamp(194px, 10vh, 95px);
+  align-items: center;
+
+margin-left: -61vw;
+    transform: rotate(-4deg);
+    transform-origin: center;
+
+  }
+
+  .book-time-intro .box {
+  position: absolute;
+  top: 30%;
+  left: 0;
+  height: 100%;
+  background: transparent;
+  font-size: clamp(152px, 5vh, 30px);
+  line-height: clamp(64px, 10vh, 95px); /* keep equal to .wrapper height */
+  text-align: center;
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+  .book-time-intro .box {
+    font-size: 22px;
+    line-height: 64px;
+    font-size: clamp(40px, 4vh, 30px);
+  }
 }

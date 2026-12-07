@@ -1,8 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import Register from "../pages/Register/Register";
+import {useRef} from "react";
+import { useState } from "react";
 
 import Home from "../pages/Home/Home";
-import About from "../pages/About/About";
+
 import Services from "../pages/Services/Services";
 import Portfolio from "../pages/Portfolio/Portfolio";
 import Contact from "../pages/Contact/Contact";
@@ -15,7 +17,7 @@ import Login from "../pages/Login/Login";
 import AdminLogin from "../pages/AdminLogin/AdminLogin";
 
 import PublicRoute from "./PublicRoute";
-
+import About from "../pages/About/About";
 
 // adfdf
 
@@ -23,6 +25,7 @@ import UserChat from "../features/user/pages/UserChat";
 import NewBooking from "../features/user/pages/NewBooking";
 import UserLayout from "../features/user/UserLayout";
 import UserBookings from "../features/user/pages/UserBookings";
+import Header from "../pages/Home/Heading/Heading";
 // function Home() {
 //   return (
 //     <main>
@@ -32,6 +35,23 @@ import UserBookings from "../features/user/pages/UserBookings";
 //   );
 // }
 
+function DefaultLayout() {
+  const homeRef = useRef<HTMLDivElement>(null);
+
+  const  [isOpen, setIsOpen]: [boolean, React.Dispatch<React.SetStateAction<boolean>>] = useState(false);
+
+function handleMenuToggle() {
+    setIsOpen(!isOpen);
+  };
+
+
+  return (
+    <>
+      <Header layer_handler={handleMenuToggle} menuOpen={isOpen} />
+      <Outlet />
+    </>
+  );
+}
 
 function AppRoutes() {
   return (
@@ -105,14 +125,16 @@ function AppRoutes() {
 
 
       <Routes>
-        {/* Public pages */}
-        <Route path="/" element={<Home />} />
-     <Route path="/admin/login" element={<AdminLogin />} />
+        {/* Default layout for public pages */}
+        <Route path="/" element={<DefaultLayout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="services" element={<Services />} />
+          <Route path="portfolio" element={<Portfolio />} />
+          <Route path="contact" element={<Contact />} />
+        </Route>
 
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
 
         {/* Authentication */}
         <Route element={<PublicRoute />}>
