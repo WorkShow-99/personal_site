@@ -18,6 +18,7 @@ import AdminLogin from "../pages/AdminLogin/AdminLogin";
 
 import PublicRoute from "./PublicRoute";
 import About from "../pages/About/About";
+import Skill from "../pages/Services/Skills";
 
 // adfdf
 
@@ -26,6 +27,8 @@ import NewBooking from "../features/user/pages/NewBooking";
 import UserLayout from "../features/user/UserLayout";
 import UserBookings from "../features/user/pages/UserBookings";
 import Header from "../pages/Home/Heading/Heading";
+
+import MenuLayer from "../pages/Home/MenuOptions/MenuLayer/MenuLayer";
 // function Home() {
 //   return (
 //     <main>
@@ -47,7 +50,10 @@ function handleMenuToggle() {
 
   return (
     <>
+
       <Header layer_handler={handleMenuToggle} menuOpen={isOpen} />
+      <MenuLayer variant="overlay"  isOnePage={isOpen}  setisOnePage={setIsOpen} />
+
       <Outlet />
     </>
   );
@@ -129,7 +135,7 @@ function AppRoutes() {
         <Route path="/" element={<DefaultLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="services" element={<Services />} />
+          <Route path="skill" element={<Skill />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="contact" element={<Contact />} />
         </Route>

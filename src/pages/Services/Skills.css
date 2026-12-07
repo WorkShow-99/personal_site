@@ -1,0 +1,400 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+.skills-section {
+  --skills-bg: #f5f3ee;
+  --skills-ink: #171715;
+  --skills-muted: #77756e;
+  --skills-accent: #f05a35;
+  --skills-line: rgba(23, 23, 21, 0.22);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 10rem) 0 clamp(4rem, 8vw, 8rem);
+  background: var(--skills-bg);
+  color: var(--skills-ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+.skills-shell {
+  width: min(1320px, calc(100% - 9vw));
+  margin: 0 auto;
+}
+
+.skills-topline,
+.skills-bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--skills-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skills-topline {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--skills-line);
+}
+
+.skills-topline-note {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+
+.skills-heading-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+  align-items: end;
+  gap: 3rem;
+  padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.skills-heading {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(3.5rem, 8.7vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.84;
+  letter-spacing: -0.095em;
+  text-transform: uppercase;
+}
+
+.skills-heading > span,
+.skills-panel-heading h3 > span {
+  color: var(--skills-accent);
+}
+
+.skills-intro {
+  max-width: 330px;
+  margin: 0 0 0.45rem;
+  color: #55534d;
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+}
+
+.skills-level-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--skills-accent);
+  border-bottom: 1px solid var(--skills-accent);
+}
+
+.skills-level-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 76px;
+  padding: 1.1rem 1.3rem;
+  border: 0;
+  border-right: 1px solid var(--skills-accent);
+  background: transparent;
+  color: var(--skills-ink);
+  cursor: pointer;
+  font: 700 clamp(0.82rem, 1.3vw, 1.1rem) "Space Grotesk", sans-serif;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.skills-level-tab:last-child {
+  border-right: 0;
+}
+
+.skills-tab-number {
+  color: var(--skills-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.skills-tab-arrow {
+  font-size: 1.15rem;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.skills-level-tab:hover .skills-tab-arrow,
+.skills-level-tab.is-active .skills-tab-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.skills-level-tab.is-active {
+  background: var(--skills-accent);
+  color: #fffaf4;
+}
+
+.skills-level-tab.is-active .skills-tab-number {
+  color: #fffaf4;
+}
+
+.skills-panel {
+  min-height: 300px;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.skills-panel-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.2rem;
+}
+
+.skills-panel-eyebrow,
+.resume-eyebrow {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--skills-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.skills-panel-heading h3 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+}
+
+.skills-panel-heading p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--skills-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  min-height: 100px;
+  align-content: flex-start;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.82rem 1.15rem;
+  border: 1px solid var(--skills-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--skills-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+  will-change: transform;
+}
+
+.skill-pill:hover {
+  transform: translateY(-3px);
+  background: var(--skills-accent);
+  color: #fffaf4;
+}
+
+.skill-pill-mark {
+  color: var(--skills-accent);
+  font-size: 0.9rem;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.skill-pill:hover .skill-pill-mark {
+  color: #fffaf4;
+  transform: translate(2px, -2px);
+}
+
+.skills-empty {
+  color: var(--skills-muted);
+}
+
+.skills-bottomline {
+  padding: 1rem 0;
+  border-top: 1px solid var(--skills-line);
+  border-bottom: 1px solid var(--skills-line);
+}
+
+.skills-bottomline b {
+  color: var(--skills-accent);
+  font-size: 1rem;
+}
+
+.skills-resume {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 3rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  background: #1b1b19;
+  color: #f5f3ee;
+}
+
+.resume-eyebrow {
+  color: #ff805d;
+}
+
+.resume-copy h3 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 5.3rem);
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+}
+
+.resume-copy h3 em {
+  color: #ff805d;
+  font-style: normal;
+}
+
+.resume-copy p {
+  max-width: 430px;
+  margin: 1.3rem 0 0;
+  color: rgba(245, 243, 238, 0.7);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.resume-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+  min-width: min(100%, 245px);
+}
+
+.resume-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #ff805d;
+  color: #fffaf4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.resume-button span {
+  font-size: 1.1rem;
+}
+
+.resume-button-primary {
+  background: var(--skills-accent);
+  border-color: var(--skills-accent);
+}
+
+.resume-button-primary:hover {
+  transform: translateY(-3px);
+  background: #ff704c;
+}
+
+.resume-button-secondary {
+  background: transparent;
+}
+
+.resume-button-secondary:hover {
+  background: #f5f3ee;
+  color: #1b1b19;
+}
+
+.resume-file-note {
+  margin-top: 0.45rem;
+  color: rgba(245, 243, 238, 0.48);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .skills-shell {
+    width: min(100% - 2rem, 600px);
+  }
+
+  .skills-heading-wrap {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 3.5rem;
+  }
+
+  .skills-heading {
+    font-size: clamp(3.2rem, 14vw, 6rem);
+  }
+
+  .skills-intro {
+    max-width: 440px;
+  }
+
+  .skills-level-tab {
+    min-height: 66px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.8rem 0.65rem;
+    font-size: clamp(0.63rem, 2.5vw, 0.85rem);
+  }
+
+  .skills-tab-arrow {
+    display: none;
+  }
+
+  .skills-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .skills-pills {
+    gap: 0.6rem;
+  }
+
+  .skill-pill {
+    padding: 0.75rem 0.9rem;
+    gap: 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .skills-bottomline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.58rem;
+  }
+
+  .skills-resume {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.5rem;
+  }
+
+  .resume-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-section *,
+  .skills-section *::before,
+  .skills-section *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+} 
+
+
+
