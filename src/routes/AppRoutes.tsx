@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import Register from "../pages/Register/Register";
-import {useRef} from "react";
+
 import { useState } from "react";
 
 import Home from "../pages/Home/Home";
