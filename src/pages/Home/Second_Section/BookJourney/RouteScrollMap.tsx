@@ -1772,7 +1772,7 @@ import './RouteScrollMap.css';
 import './journeyChrome.css';
 
 
-import RouteBridge from './RouteBridgeProps';
+
 
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
@@ -1945,12 +1945,12 @@ export default function RouteScrollMap({
   const hudLabelRef = useRef<HTMLSpanElement>(null);
   const hudCountRef = useRef<HTMLDivElement>(null);
 
-  const handleStartExplore = () => {
-    const distEl = scrollDistRef.current;
-    if (!distEl) return;
-    const top = distEl.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top, behavior: 'smooth' });
-  };
+//   const handleStartExplore = () => {
+//     const distEl = scrollDistRef.current;
+//     if (!distEl) return;
+//     const top = distEl.getBoundingClientRect().top + window.scrollY;
+//     window.scrollTo({ top, behavior: 'smooth' });
+//   };
 
   const handleReplay = () => {
     const distEl = scrollDistRef.current;

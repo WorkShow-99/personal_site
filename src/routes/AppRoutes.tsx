@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import Register from "../pages/Register/Register";
 import {useRef} from "react";
 import { useState } from "react";
@@ -36,7 +36,7 @@ import Header from "../pages/Home/Heading/Heading";
 // }
 
 function DefaultLayout() {
-  const homeRef = useRef<HTMLDivElement>(null);
+
 
   const  [isOpen, setIsOpen]: [boolean, React.Dispatch<React.SetStateAction<boolean>>] = useState(false);
 

@@ -14,7 +14,7 @@ import Header from "./Heading/Heading";
 
 import MenuLayer from "./MenuOptions/MenuLayer/MenuLayer";
 import HomeIntro from "../../components/HomeIntro/HomeIntro";
-import SS from "./Second_Section/SS";
+
 import IntroSection from "./Second_Section/IntroSection/IntroSection";
 
 import TextScrollReveal from "./Second_Section/TextScrollReveal/TextScrollReveal";
