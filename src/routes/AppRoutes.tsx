@@ -135,9 +135,11 @@ function AppRoutes() {
         <Route path="/" element={<DefaultLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="skill" element={<Skill />} />
+          <Route path="skills" element={<Skill />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="contact" element={<Contact />} />
+          
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         <Route path="/admin/login" element={<AdminLogin />} />

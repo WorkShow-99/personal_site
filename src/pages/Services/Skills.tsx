@@ -243,20 +243,20 @@ export default function Skills() {
           <div className="resume-actions">
             <a
               className="resume-button resume-button-primary"
-              href="/resume.pdf"
-              download="Pritam-Kumar-Resume.pdf"
+              href="./resume.pdf"
+              download="./resume.pdf"
             >
               DOWNLOAD RESUME <span aria-hidden="true">↗</span>
             </a>
             <a
               className="resume-button resume-button-secondary"
-              href="/resume.pdf"
+              href="https://drive.google.com/file/d/1SO-uCp3F0rCKC3ngMMmcFb2aAYSCZMma/view?usp=sharing"
               target="_blank"
               rel="noreferrer"
             >
               VIEW RESUME <span aria-hidden="true">↗</span>
             </a>
-            <span className="resume-file-note">PDF DOCUMENT · REPLACE WITH YOUR LATEST RESUME</span>
+            <span className="resume-file-note">PDF DOCUMENT </span>
           </div>
         </div>
       </div>

@@ -108,11 +108,11 @@ gsap.registerPlugin(SplitText, useGSAP);
 export default function MenuOptions() {
 
   const menuItems = [
-    { label: "Skills", href: "/#skills", number: "02" },
-    { label: "Updates", href: "/#updates", number: "03" },
-    { label: "About", href: "/#about", number: "04" },
-    { label: "Contact", href: "/#contact", number: "06" },
-    { label: "Projects", href: "/#projects", number: "07" },
+    { label: "Skills", href: "/skills", number: "02" },
+    { label: "Updates", href: "/updates", number: "03" },
+    { label: "About", href: "/about", number: "04" },
+    { label: "Contact", href: "/contact", number: "06" },
+    { label: "Projects", href: "/projects", number: "07" },
   ];
 
   useGSAP(() => {
