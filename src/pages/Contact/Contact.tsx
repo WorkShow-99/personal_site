@@ -407,7 +407,7 @@ export default function Contact({
             <div className="contact__paths">
               <Path
                 onClick={onBook}
-                href="#book"
+                href="/book-my-time"
                 variant="book"
                 icon={<CalendarDays size={20} aria-hidden="true" />}
                 title="Book My Time"
@@ -415,7 +415,7 @@ export default function Contact({
               />
               <Path
                 onClick={onChat}
-                href="#chat"
+                href="/chat-with-me"
                 variant="chat"
                 icon={<MessageCircle size={20} aria-hidden="true" />}
                 title="Chat With Me"

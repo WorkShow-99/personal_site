@@ -8,7 +8,7 @@
   --skills-line: rgba(23, 23, 21, 0.22);
   position: relative;
   overflow: hidden;
-  padding: clamp(5rem, 10vw, 10rem) 0 clamp(4rem, 8vw, 8rem);
+  padding: clamp(8rem, 12vw, 10rem) 0 clamp(4rem, 8vw, 8rem);
   background: var(--skills-bg);
   color: var(--skills-ink);
   font-family: "DM Sans", sans-serif;

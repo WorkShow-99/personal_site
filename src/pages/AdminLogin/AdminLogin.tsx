@@ -1,17 +1,56 @@
+// src/pages/AdminLogin/AdminLogin.tsx
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
 
-import { useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../store/store";
+import {
+  checkAdminSession,
+  clearAdminError,
+  loginAdmin,
+} from "../../features/auth/adminSlice";
+
 import "./AdminLogin.css";
 
 function AdminLogin() {
+  const dispatch = useAppDispatch();
+  const { status, error } = useAppSelector((state) => state.admin);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // On page load / refresh, find out whether an admin session already exists.
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(checkAdminSession());
+    }
+  }, [status, dispatch]);
+
+  // Already logged in -> go straight to the admin panel.
+  if (status === "authenticated") {
+    return <Navigate to="/admin" replace />;
+  }
+
+  if (status === "idle" || status === "checking") {
+    return (
+      <div className="admin-login-page">
+        <div className="admin-login-form">
+          <h2>Checking admin session...</h2>
+          <p>Please wait.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setLoading(true);
+    dispatch(clearAdminError());
 
-    // Backend authentication will be connected in the next step.
-    setMessage("Backend authentication is not connected yet.");
+    // On success the slice sets status = "authenticated",
+    // and the <Navigate> above redirects to /admin.
+    await dispatch(loginAdmin({ email, password }));
+    setLoading(false);
   };
 
   return (
@@ -46,9 +85,11 @@ function AdminLogin() {
           />
         </div>
 
-        {message && <div className="admin-login-message">{message}</div>}
+        {error && <div className="admin-login-message">{error}</div>}
 
-        <button type="submit">Continue</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Authenticating..." : "Continue"}
+        </button>
       </form>
     </div>
   );

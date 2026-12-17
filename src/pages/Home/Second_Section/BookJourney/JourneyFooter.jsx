@@ -3,10 +3,10 @@ import { ArrowUpRight, ArrowUp, MessageCircle } from "lucide-react";
 import "./journeyChrome.css";
 
 const DEFAULT_EXPLORE = [
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Updates", href: "#updates" },
-  { label: "About", href: "#about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/skills" },
+  { label: "Updates", href: "/updates" },
+  { label: "About", href: "/about" },
 ];
 
 function Item({ link }) {
@@ -36,9 +36,9 @@ const JourneyFooter = forwardRef(
     ref
   ) {
     const connect = [
-      { label: "Contact", href: "#contact" },
-      onChat ? { label: "Chat With Me", onClick: onChat } : { label: "Chat With Me", href: "#chat" },
-      onBook ? { label: "Book My Time", onClick: onBook } : { label: "Book My Time", href: "#book" },
+      { label: "Contact", href: "/contact" },
+      onChat ? { label: "Chat With Me", onClick: onChat } : { label: "Chat With Me", href: "/chat-with-me" },
+      onBook ? { label: "Book My Time", onClick: onBook } : { label: "Book My Time", href: "/book-my-time" },
     ];
     const journey = [
       ...(onReplay ? [{ label: "Replay the route", onClick: onReplay }] : []),
@@ -61,7 +61,7 @@ const JourneyFooter = forwardRef(
               <span className="journey-footer__line"><span>something</span></span>{" "}
               <span className="journey-footer__line">
                 <span>
-                  <em>happen.</em>
+                  <em>Great.</em>
                 </span>
               </span>
             </h2>
@@ -72,7 +72,7 @@ const JourneyFooter = forwardRef(
                   Book My Time <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
               ) : (
-                <a href="#book" className="journey-footer__btn journey-footer__btn--book">
+                <a href="/book-my-time" className="journey-footer__btn journey-footer__btn--book">
                   Book My Time <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               )}
@@ -81,7 +81,7 @@ const JourneyFooter = forwardRef(
                   <MessageCircle size={17} aria-hidden="true" /> Let&apos;s Chat
                 </button>
               ) : (
-                <a href="#chat" className="journey-footer__btn journey-footer__btn--chat">
+                <a href="/chat-with-me" className="journey-footer__btn journey-footer__btn--chat">
                   <MessageCircle size={17} aria-hidden="true" /> Let&apos;s Chat
                 </a>
               )}

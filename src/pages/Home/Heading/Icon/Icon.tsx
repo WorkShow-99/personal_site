@@ -100,8 +100,9 @@ export default function Icon() {
       }}></div>
        <div className="cube-face cube-right bg-slate-200">
   <div className="flex items-center justify-center h-full w-full gap-1">
-    <span className="font-extrabold text-base -rotate-90">
-      BOOK<sup><span className="text-xs">&reg;</span></sup>
+    {/* <span className="font-extrabold text-base -rotate-90"> */}
+<span className="font-extrabold text-[clamp(9px,2.5vw,16px)] leading-none -rotate-90">      BOOK<sup>
+<span className="text-xs">&reg;</span>  </sup>
     </span>
 
     
@@ -114,10 +115,10 @@ export default function Icon() {
        
       }}></div>
         <div className="cube-face cube-left bg-slate">
-            <span className="text-black font-medium text-center whitespace-nowrap  text-lg leading-tight">
+              <span className="text-black font-medium text-center whitespace-nowrap text-[clamp(9px,2.8vw,18px)] leading-tight">
      <span className="font-extrabold"> My</span>
       <br />
-      Time<sup><span className="text-xs">&reg;</span></sup>
+      Time<sup><span className="text-[clamp(6px,1.5vw,12px)]">&reg;</span></sup>
     </span>
         </div>
       </div>

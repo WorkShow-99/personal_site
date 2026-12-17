@@ -6,7 +6,7 @@ import api from '../../services/api';
 import { setAccessToken } from '../../services/tokenStore';
 
 
-
+import { disconnectUserChatSocket } from "../../services/websocket";
 
 import { signInWithPopup } from "firebase/auth";
 import { auth, googleProvider as provider } from "../GoogleLogin/Firebase.ts";
@@ -70,6 +70,8 @@ export const loadCurrentUser = createAsyncThunk(
 export const logoutUser = createAsyncThunk(
   "auth/logout",
   async () => {
+    disconnectUserChatSocket();
+
     try {
       await api.post("/auth/logout");
     } finally {
@@ -77,7 +79,6 @@ export const logoutUser = createAsyncThunk(
     }
   }
 );
-
 
 
 

@@ -1,0 +1,802 @@
+.admin-dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.admin-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-dashboard-header h1 {
+  margin: 0;
+}
+
+.admin-dashboard-header p {
+  margin: 4px 0 0;
+  opacity: 0.7;
+}
+
+.admin-error {
+  background: #fdecea;
+  color: #b3261e;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.admin-stat-card {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-stat-card span {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.admin-stat-card strong {
+  font-size: 1.6rem;
+}
+
+.admin-users-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-users-toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-users table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-users th,
+.admin-users td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.admin-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .admin-users {
+    overflow-x: auto;
+  }
+}
+
+
+
+/* src/admin/styles/admin-dashboard.css */
+.adm-shell {
+  --adm-bg: #f6f7f9;
+  --adm-surface: #ffffff;
+  --adm-border: #e3e6ea;
+  --adm-text: #1b1f24;
+  --adm-muted: #6b7380;
+  --adm-accent: #4f46e5;
+  --adm-accent-soft: #eef0ff;
+
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+  background: var(--adm-bg);
+  color: var(--adm-text);
+}
+
+/* ---------- Sidebar ---------- */
+.adm-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 14px;
+  background: var(--adm-surface);
+  border-right: 1px solid var(--adm-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.adm-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0 10px;
+}
+
+.adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--adm-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.adm-nav-item:hover {
+  background: var(--adm-bg);
+  color: var(--adm-text);
+}
+
+.adm-nav-item.is-active {
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent);
+}
+
+.adm-sidebar-footer {
+  margin-top: auto;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-admin-name {
+  font-weight: 600;
+}
+
+.adm-admin-email {
+  font-size: 0.8rem;
+  color: var(--adm-muted);
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+
+/* ---------- Main area ---------- */
+.adm-main {
+  padding: 28px 32px 48px;
+  min-width: 0;
+  animation: adm-fade 0.2s ease;
+}
+
+@keyframes adm-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.adm-page-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.adm-page-header p {
+  margin: 4px 0 20px;
+  color: var(--adm-muted);
+}
+
+/* ---------- Tabs (bookings) ---------- */
+.adm-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--adm-border);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.adm-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--adm-muted);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.adm-tab:hover {
+  color: var(--adm-text);
+}
+
+.adm-tab.is-active {
+  color: var(--adm-accent);
+  border-bottom-color: var(--adm-accent);
+}
+
+.adm-tab-count {
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--adm-bg);
+  color: var(--adm-muted);
+}
+
+.adm-tab.is-active .adm-tab-count {
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent);
+}
+
+/* ---------- Tables / panels ---------- */
+.adm-panel {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+}
+
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.adm-table th,
+.adm-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--adm-border);
+  white-space: nowrap;
+}
+
+.adm-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--adm-muted);
+  font-weight: 600;
+}
+
+.adm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.adm-actions {
+  text-align: right !important;
+}
+
+.adm-empty {
+  text-align: center !important;
+  color: var(--adm-muted);
+  padding: 32px 16px !important;
+}
+
+.adm-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-top: 1px solid var(--adm-border);
+  color: var(--adm-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Toolbar / inputs / buttons ---------- */
+.adm-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.adm-toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.adm-shell input,
+.adm-shell select {
+  padding: 9px 12px;
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font: inherit;
+}
+
+.adm-shell input:focus,
+.adm-shell select:focus {
+  outline: 2px solid var(--adm-accent-soft);
+  border-color: var(--adm-accent);
+}
+
+.adm-btn {
+  padding: 7px 14px;
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.adm-btn:hover:not(:disabled) {
+  background: var(--adm-bg);
+}
+
+.adm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.adm-btn-ghost {
+  align-self: flex-start;
+}
+
+/* ---------- Badges ---------- */
+.adm-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #eceef1;
+  color: #4a5160;
+}
+
+.adm-badge-pending {
+  background: #fff4d6;
+  color: #8a6100;
+}
+.adm-badge-confirmed,
+.adm-badge-done {
+  background: #def7e5;
+  color: #17692f;
+}
+.adm-badge-rejected,
+.adm-badge-cancelled {
+  background: #fde4e2;
+  color: #a3261c;
+}
+
+/* ---------- Feedback ---------- */
+.adm-alert {
+  background: #fdecea;
+  color: #a3261c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.adm-muted {
+  color: var(--adm-muted);
+}
+
+/* ---------- Chats placeholder ---------- */
+.adm-chat-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 420px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.adm-chat-list {
+  border-right: 1px solid var(--adm-border);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-chat-list-empty {
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+.adm-chat-thread {
+  display: flex;
+}
+
+.adm-chat-empty {
+  margin: auto;
+  text-align: center;
+  padding: 24px;
+  max-width: 360px;
+}
+
+.adm-chat-empty h2 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.adm-chat-empty p {
+  color: var(--adm-muted);
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .adm-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--adm-border);
+  }
+
+  .adm-nav {
+    flex-direction: row;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .adm-sidebar-footer {
+    margin: 0 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .adm-admin-email {
+    display: none;
+  }
+
+  .adm-admin-name {
+    font-size: 0.9rem;
+  }
+
+  .adm-main {
+    padding: 20px 16px 40px;
+  }
+
+  .adm-chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-chat-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--adm-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-main {
+    animation: none;
+  }
+}
+
+
+
+/* APPEND to your admin-dashboard.css */
+
+.adm-row-clickable {
+  cursor: pointer;
+}
+
+.adm-row-clickable:hover {
+  background: var(--adm-bg);
+}
+
+.adm-btn-primary {
+  background: var(--adm-accent);
+  border-color: var(--adm-accent);
+  color: #fff;
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.adm-success {
+  background: #def7e5;
+  color: #17692f;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Overlay + drawer ---------- */
+.adm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 18, 25, 0.45);
+  display: flex;
+  justify-content: flex-end;
+  animation: adm-overlay-in 0.15s ease;
+}
+
+.adm-drawer {
+  width: min(460px, 100%);
+  height: 100%;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  animation: adm-drawer-in 0.2s ease;
+}
+
+.adm-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-drawer-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.adm-drawer-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.adm-drawer-section {
+  margin-bottom: 28px;
+}
+
+.adm-drawer-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--adm-muted);
+}
+
+.adm-dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.adm-dl-row {
+  display: contents;
+}
+
+.adm-dl dt {
+  color: var(--adm-muted);
+}
+
+.adm-dl dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.adm-field span {
+  font-size: 0.9rem;
+  color: var(--adm-muted);
+}
+
+@keyframes adm-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes adm-drawer-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-overlay,
+  .adm-drawer {
+    animation: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* APPEND to your admin-dashboard.css (after the drawer styles) */
+
+.adm-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Modal sits above the drawer overlay (z-index 1000). */
+.adm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(15, 18, 25, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: adm-overlay-in 0.15s ease;
+}
+
+.adm-modal {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+  animation: adm-modal-in 0.18s ease;
+}
+
+.adm-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-modal-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.adm-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-modal-subtitle {
+  margin: 12px 0 8px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--adm-muted);
+}
+
+.adm-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--adm-border);
+}
+
+.adm-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.adm-field small {
+  font-size: 0.78rem;
+}
+
+.adm-hint {
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.adm-shell textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.adm-shell textarea:focus {
+  outline: 2px solid var(--adm-accent-soft);
+  border-color: var(--adm-accent);
+}
+
+.adm-shell input:disabled,
+.adm-shell select:disabled,
+.adm-shell textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes adm-modal-in {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (max-width: 520px) {
+  .adm-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-modal-overlay,
+  .adm-modal {
+    animation: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

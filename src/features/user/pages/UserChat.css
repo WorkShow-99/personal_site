@@ -1,0 +1,729 @@
+/* src/features/user/pages/UserChat.css
+   Day / night chat theme. Used by UserChat.tsx, MessageBubble.tsx, MessageComposer.tsx.
+   <section className="uc" data-theme="light | dark"> switches the whole palette. */
+
+/* =====================================================================
+   THEME TOKENS
+   ===================================================================== */
+
+/* ---------- DAY ---------- */
+.uc {
+  --uc-header-offset: 115px;        /* height of your site header above the chat */
+  --uc-fab-clearance: 24px;         /* extra room under the input for the round "+" button */
+  --uc-input-radius: 6px;           /* message box corners: 0 = sharp square, 24px = pill */
+  --uc-send-radius: 6px;            /* send button corners: 50% = circle */
+
+  --uc-accent: #6366f1;
+  --uc-accent-2: #8b5cf6;
+  --uc-on-accent: #ffffff;
+  --uc-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --uc-glow: rgba(99, 102, 241, 0.35);
+
+  --uc-surface: #ffffff;
+  --uc-surface-muted: #f3f5fb;
+  --uc-border: #e3e7f1;
+  --uc-text: #131827;
+  --uc-text-muted: #667085;
+
+  --uc-header-bg: rgba(255, 255, 255, 0.82);
+  --uc-composer-bg: rgba(255, 255, 255, 0.9);
+
+  /* Soft morning sky with a faint dot grid */
+  --uc-canvas-bg:
+    radial-gradient(rgba(99, 102, 241, 0.09) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(180deg, #e8f1ff 0%, #f4f0ff 55%, #fff3ea 100%);
+
+  --uc-bubble-in: #ffffff;
+  --uc-bubble-in-text: #131827;
+  --uc-bubble-in-border: #e3e7f1;
+  --uc-bubble-shadow: 0 1px 2px rgba(19, 24, 39, 0.07);
+  --uc-bubble-out-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
+  --uc-tick-read: #bae6fd;
+
+  --uc-ok-bg: #dcfce7;
+  --uc-ok-text: #15803d;
+  --uc-closed-bg: #e8eaf0;
+  --uc-closed-text: #4b5563;
+  --uc-error-bg: #fef2f2;
+  --uc-error-text: #b91c1c;
+
+  --uc-shadow: 0 18px 50px rgba(80, 90, 160, 0.16);
+
+  /* Theme switch track */
+  --uc-toggle-track: linear-gradient(135deg, #7dd3fc 0%, #fde68a 100%);
+  --uc-toggle-thumb: #ffffff;
+  --uc-toggle-thumb-color: #f59e0b;
+  --uc-toggle-stars: 0;
+
+  /* Layout: fixed-height page, only the message list scrolls */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 880px;
+  height: calc(100dvh - var(--uc-header-offset));
+  min-height: 0;
+  margin: 0 auto;
+  padding: 16px;
+  overflow: hidden;
+  color: var(--uc-text);
+}
+
+/* ---------- NIGHT ---------- */
+.uc[data-theme="dark"] {
+  --uc-accent: #818cf8;
+  --uc-accent-2: #a78bfa;
+  --uc-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --uc-glow: rgba(129, 140, 248, 0.45);
+
+  --uc-surface: #141a2e;
+  --uc-surface-muted: #1b2340;
+  --uc-border: #263052;
+  --uc-text: #eef1fb;
+  --uc-text-muted: #98a2c3;
+
+  --uc-header-bg: rgba(20, 26, 46, 0.82);
+  --uc-composer-bg: rgba(20, 26, 46, 0.92);
+
+  /* Deep night sky with scattered stars (fixed to the frame, not the scroll) */
+  --uc-canvas-bg:
+    radial-gradient(1.6px 1.6px at 12% 14%, rgba(255, 255, 255, 0.85), transparent 60%),
+    radial-gradient(1px 1px at 27% 36%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 44% 12%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 61% 28%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.8px 1.8px at 78% 10%, rgba(196, 181, 253, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 90% 34%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 8% 58%, rgba(255, 255, 255, 0.65), transparent 60%),
+    radial-gradient(1px 1px at 34% 66%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.6px 1.6px at 56% 52%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 84% 60%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 18% 86%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 48% 90%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.6px 1.6px at 72% 82%, rgba(165, 180, 252, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 94% 92%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, #0a0f20 0%, #11183a 55%, #1d1448 100%);
+
+  --uc-bubble-in: #1f2847;
+  --uc-bubble-in-text: #eef1fb;
+  --uc-bubble-in-border: #2c3760;
+  --uc-bubble-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --uc-bubble-out-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+  --uc-tick-read: #7dd3fc;
+
+  --uc-ok-bg: rgba(34, 197, 94, 0.16);
+  --uc-ok-text: #4ade80;
+  --uc-closed-bg: #232c4d;
+  --uc-closed-text: #98a2c3;
+  --uc-error-bg: rgba(239, 68, 68, 0.14);
+  --uc-error-text: #fca5a5;
+
+  --uc-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+
+  --uc-toggle-track: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+  --uc-toggle-thumb: #e0e7ff;
+  --uc-toggle-thumb-color: #4338ca;
+  --uc-toggle-stars: 1;
+}
+
+.uc *,
+.uc *::before,
+.uc *::after {
+  box-sizing: border-box;
+}
+
+/* Smooth day <-> night cross-fade for solid colors */
+.uc-shell,
+.uc-header,
+.uc-composer,
+.uc-composer__input,
+.uc-bubble,
+.uc-date span,
+.uc-status,
+.uc-closed,
+.uc-error {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* =====================================================================
+   SHELL + HEADER
+   ===================================================================== */
+.uc-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--uc-surface);
+  border: 1px solid var(--uc-border);
+  border-radius: 26px;
+  box-shadow: var(--uc-shadow);
+  overflow: hidden;
+}
+
+.uc-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--uc-header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--uc-border);
+}
+
+.uc-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--uc-grad);
+  color: var(--uc-on-accent);
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 0 0 3px var(--uc-surface), 0 0 0 5px var(--uc-glow);
+}
+
+.uc-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.uc-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.uc-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--uc-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Admin presence */
+.uc-presence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.uc-presence__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #facc15;
+  animation: uc-pulse 1.4s ease-in-out infinite;
+}
+
+.uc-presence__dot.is-online {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+  animation: none;
+}
+
+.uc-presence__dot.is-offline {
+  background: #9ca3af;
+  animation: none;
+}
+
+.uc-presence__text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--uc-text-muted);
+}
+
+.uc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.uc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.uc-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.uc-status--open {
+  background: var(--uc-ok-bg);
+  color: var(--uc-ok-text);
+}
+
+.uc-status--closed {
+  background: var(--uc-closed-bg);
+  color: var(--uc-closed-text);
+}
+
+/* ---------- Day / night switch ---------- */
+.uc-theme-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--uc-toggle-track);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: background 0.35s ease, box-shadow 0.2s ease;
+}
+
+.uc-theme-toggle:focus-visible {
+  outline: 2px solid var(--uc-accent);
+  outline-offset: 3px;
+}
+
+/* tiny stars that fade in at night */
+.uc-theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--uc-toggle-stars);
+  background:
+    radial-gradient(1.2px 1.2px at 22% 30%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 38% 68%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 52% 24%, #fff, transparent 60%);
+  transition: opacity 0.35s ease;
+}
+
+.uc-theme-toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--uc-toggle-thumb);
+  color: var(--uc-toggle-thumb-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.35s ease, color 0.35s ease;
+}
+
+.uc[data-theme="dark"] .uc-theme-toggle__thumb {
+  transform: translateX(26px);
+}
+
+/* =====================================================================
+   MESSAGE AREA
+   ===================================================================== */
+.uc-messages {
+  flex: 1 1 0;
+  height: 0;            /* with min-height:0 this lets the flex child scroll */
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 18px;
+  background: var(--uc-canvas-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--uc-border) transparent;
+}
+
+.uc-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.uc-messages::-webkit-scrollbar-thumb {
+  background: var(--uc-border);
+  border-radius: 8px;
+}
+
+.uc-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Date separator pill */
+.uc-date {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 14px;
+}
+
+.uc-date span {
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--uc-header-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--uc-border);
+  color: var(--uc-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Loading + empty states */
+.uc-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  text-align: center;
+  padding: 24px;
+  color: var(--uc-text-muted);
+}
+
+.uc-state-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--uc-surface);
+  color: var(--uc-accent);
+  border: 1px solid var(--uc-border);
+  box-shadow: 0 0 0 6px var(--uc-glow);
+  animation: uc-float 3.2s ease-in-out infinite;
+}
+
+.uc-state h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--uc-text);
+}
+
+.uc-state p {
+  margin: 8px 0 0;
+  max-width: 280px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.uc-spinner {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  border: 3px solid var(--uc-border);
+  border-top-color: var(--uc-accent);
+  border-radius: 50%;
+  animation: uc-spin 0.8s linear infinite;
+}
+
+/* =====================================================================
+   BANNERS
+   ===================================================================== */
+.uc-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--uc-error-bg);
+  color: var(--uc-error-text);
+  border-top: 1px solid var(--uc-border);
+  font-size: 0.8rem;
+}
+
+.uc-error p {
+  margin: 0;
+}
+
+.uc-error button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.uc-closed {
+  padding: 14px 18px;
+  background: var(--uc-surface-muted);
+  border-top: 1px solid var(--uc-border);
+  text-align: center;
+}
+
+.uc-closed strong {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.uc-closed span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--uc-text-muted);
+}
+
+/* =====================================================================
+   BUBBLES (MessageBubble.tsx)
+   ===================================================================== */
+.uc-row {
+  display: flex;
+  width: 100%;
+  animation: uc-pop 0.2s ease-out both;
+}
+
+.uc-row--user {
+  justify-content: flex-end;
+}
+
+.uc-row--admin {
+  justify-content: flex-start;
+}
+
+.uc-bubble {
+  max-width: min(78%, 520px);
+  padding: 9px 13px 7px;
+  border-radius: 20px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.uc-bubble--user {
+  background: var(--uc-grad);
+  color: var(--uc-on-accent);
+  border-bottom-right-radius: 6px;
+  box-shadow: var(--uc-bubble-out-shadow);
+}
+
+.uc-bubble--admin {
+  background: var(--uc-bubble-in);
+  color: var(--uc-bubble-in-text);
+  border: 1px solid var(--uc-bubble-in-border);
+  border-bottom-left-radius: 6px;
+  box-shadow: var(--uc-bubble-shadow);
+}
+
+.uc-bubble__text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.uc-bubble__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.uc-bubble__time {
+  font-size: 0.68rem;
+  opacity: 0.7;
+}
+
+.uc-bubble__ticks {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -3px;
+  margin-right: 3px;
+  opacity: 0.6;
+}
+
+.uc-bubble__ticks.is-read {
+  opacity: 1;
+  color: var(--uc-tick-read);
+}
+
+/* =====================================================================
+   COMPOSER (MessageComposer.tsx)
+   ===================================================================== */
+.uc-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 14px calc(12px + var(--uc-fab-clearance) + env(safe-area-inset-bottom));
+  background: var(--uc-composer-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--uc-border);
+}
+
+.uc-composer__input {
+  display: block;
+  flex: 1;
+  min-height: 46px;
+  max-height: 140px;
+  padding: 12px 17px;
+  border: 1px solid var(--uc-border);
+  border-radius: var(--uc-input-radius);
+  background: var(--uc-surface-muted);
+  color: var(--uc-text);
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: auto;
+}
+
+.uc-composer__input::placeholder {
+  color: var(--uc-text-muted);
+}
+
+.uc-composer__input:focus {
+  outline: none;
+  background: var(--uc-surface);
+  border-color: var(--uc-accent);
+  box-shadow: 0 0 0 3px var(--uc-glow);
+}
+
+.uc-composer__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.uc-composer__send {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: var(--uc-send-radius);
+  background: var(--uc-grad);
+  color: var(--uc-on-accent);
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--uc-glow);
+  transition: transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.uc-composer__send:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px var(--uc-glow);
+}
+
+.uc-composer__send:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.uc-composer__send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* =====================================================================
+   ANIMATIONS
+   ===================================================================== */
+@keyframes uc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes uc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes uc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes uc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-row,
+  .uc-spinner,
+  .uc-state-icon,
+  .uc-presence__dot {
+    animation: none;
+  }
+
+  .uc-shell,
+  .uc-header,
+  .uc-composer,
+  .uc-composer__input,
+  .uc-bubble,
+  .uc-theme-toggle,
+  .uc-theme-toggle__thumb {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   MOBILE: edge-to-edge, like a native chat screen
+   ===================================================================== */
+@media (max-width: 640px) {
+  .uc {
+    padding: 0;
+    --uc-fab-clearance: 46px;   /* phones: the "+" button bulges higher over the chat */
+  }
+
+  .uc-shell {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  .uc-header {
+    padding: 12px 12px;
+    gap: 10px;
+  }
+
+  .uc-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .uc-subtitle {
+    display: none;
+  }
+
+  .uc-header-actions {
+    gap: 8px;
+  }
+
+  .uc-status {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+  }
+
+  .uc-messages {
+    padding: 14px 12px;
+  }
+
+  .uc-bubble {
+    max-width: 86%;
+  }
+}

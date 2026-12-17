@@ -31,7 +31,7 @@
   background: purple;
 }
 .home-page {
-  min-height: 100vh;
+
   color: var(--home-text);
   /* background: var(--home-bg); */
 }

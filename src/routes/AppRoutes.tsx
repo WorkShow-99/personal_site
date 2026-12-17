@@ -29,15 +29,12 @@ import UserBookings from "../features/user/pages/UserBookings";
 import Header from "../pages/Home/Heading/Heading";
 
 import MenuLayer from "../pages/Home/MenuOptions/MenuLayer/MenuLayer";
-// function Home() {
-//   return (
-//     <main>
-//       <h1>Meet Pritam</h1>
-//       <p>Portfolio and time-booking platform.</p>
-//     </main>
-//   );
-// }
 
+
+
+
+import AdminRoute from "./AdminRoute"; // adjust to your path
+import AdminDashboard from "../pages/AdminDashboard/AdminDashboard";
 function DefaultLayout() {
 
 
@@ -61,69 +58,7 @@ function handleMenuToggle() {
 
 function AppRoutes() {
   return (
-    // <BrowserRouter>
-    //   <Routes>
-    //     <Route path="/" element={<Home />} />
-    //     <Route path="/about" element={<About />} />
-    //     <Route path="/services" element={<Services />} />
-
-    //     <Route element={<PublicRoute />}>
-    //       <Route path="/login" element={<Login />} />
-    //     <Route path="/register" element={<Register />} />
-
-    //     </Route>
-
-
-
-    //     <Route path="/dashboard" element={<ProtectedRoute />}>
-    //           <Route index element={<Dashboard />} />
-
-    //     </Route>
-
-
-    //     {/* Protected user area with shared bottom navigation */}
-    //     <Route path="/book-my-time" element={<ProtectedRoute />}>
-    //       <Route element={<UserLayout />}>
-    //         <Route
-    //           index
-    //           element={<Navigate to="/book-my-time/new" replace />}
-    //         />
-
-    //         <Route path="bookings" element={<UserBookings />} />
-    //         <Route path="new" element={<NewBooking />} />
-    //         <Route path="chat" element={<UserChat />} />
-
-    //       </Route>
-    //     </Route>
-
-    //     {/* Keep the previous chat URL working */}
-    //     <Route
-    //       path="/chat-with-me"
-    //       element={
-    //         <ProtectedRoute />
-    //       }
-    //     >
-    //       <Route
-    //         index
-    //         element={<Navigate to="/book-my-time/chat" replace />}
-    //       />
-    //     </Route>
-
-
-    //      <Route path="/book-my-time" element={<ProtectedRoute />}>
-    //           <Route index element={<BookMyTime />} />
-    //     </Route>
-
-    //     <Route path="/chat-with-me" element={ <ProtectedRoute />}>
-    //       <Route index element={<BookMyTime />} />
-    //     </Route>
-
-    //     <Route path="/portfolio" element={<Portfolio />} />
-    //     <Route path="/contact" element={<Contact />} />
-
-    //     <Route path="*" element={<NotFound />} />
-    //   </Routes>
-    // </BrowserRouter>
+    
 
      <BrowserRouter>
 
@@ -143,6 +78,17 @@ function AppRoutes() {
         </Route>
 
         <Route path="/admin/login" element={<AdminLogin />} />
+
+
+
+      {/* Everything under /admin requires a valid admin session */}
+      <Route path="/admin" element={<AdminRoute />}>
+        <Route index element={<AdminDashboard />} />
+        {/* later: <Route path="users" element={<AdminUsers />} /> */}
+        {/* later: <Route path="bookings" element={<AdminBookings />} /> */}
+      </Route>
+
+
 
         {/* Authentication */}
         <Route element={<PublicRoute />}>

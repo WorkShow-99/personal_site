@@ -1,5 +1,8 @@
 
 .icon-container {
+  --cube-size: 60px;
+  --cube-depth: 30px;
+
   width: 72px;
   height: 72px;
   perspective: 800px;
@@ -10,8 +13,8 @@
 
 .icon-cube {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: var(--cube-size);
+  height: var(--cube-size);
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -19,7 +22,6 @@
 .cube-face {
   position: absolute;
   border: 1px solid #000;
-
   inset: 0;
   display: flex;
   align-items: center;
@@ -27,19 +29,40 @@
   backface-visibility: hidden;
 }
 
-/* Four cube faces */
 .cube-front {
-  transform: translateZ(30px);
+  transform: translateZ(var(--cube-depth));
 }
 
 .cube-right {
-  transform: rotateY(90deg) translateZ(30px);
+  transform: rotateY(90deg) translateZ(var(--cube-depth));
 }
 
 .cube-back {
-  transform: rotateY(180deg) translateZ(30px);
+  transform: rotateY(180deg) translateZ(var(--cube-depth));
 }
 
 .cube-left {
-  transform: rotateY(-90deg) translateZ(30px);
+  transform: rotateY(-90deg) translateZ(var(--cube-depth));
+}
+
+/* Mobile cube */
+@media (max-width: 768px) {
+  .icon-container {
+    --cube-size: 44px;
+    --cube-depth: 22px;
+
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* Extra-small screens */
+@media (max-width: 380px) {
+  .icon-container {
+    --cube-size: 38px;
+    --cube-depth: 19px;
+
+    width: 46px;
+    height: 46px;
+  }
 }
