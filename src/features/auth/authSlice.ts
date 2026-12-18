@@ -96,9 +96,16 @@ const authSlice = createSlice({
         state.error = null;
       })
      
+      // .addCase(loginWithGoogle.rejected, (state, action) => {
+      //   state.loading = false;
+      //   state.error = action.error.message ?? "Google login failed";
+      // })
       .addCase(loginWithGoogle.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message ?? "Google login failed";
+        state.error =
+          (action.payload as string) ??
+          action.error.message ??
+          "Google login failed";
       })
        .addCase(loginWithGoogle.fulfilled, (state, action: PayloadAction<User>) => {
           state.user = action.payload;
