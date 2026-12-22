@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
-import Register from "../pages/Register/Register";
+
 
 import { useState } from "react";
 
@@ -12,7 +12,7 @@ import NotFound from "../pages/NotFound/NotFound";
 
 import ProtectedRoute from "./ProtectedRoute";
 
-import Dashboard from "../pages/Dashbaord/Dashboard";
+
 import Login from "../pages/Login/Login";
 import AdminLogin from "../pages/AdminLogin/AdminLogin";
 
@@ -24,7 +24,7 @@ import Skill from "../pages/Services/Skills";
 
 import UserChat from "../features/user/pages/UserChat";
 import NewBooking from "../features/user/pages/NewBooking";
-import UserLayout from "../features/user/UserLayout";
+// import UserLayout from "../features/user/UserLayout";
 import UserBookings from "../features/user/pages/UserBookings";
 import Header from "../pages/Home/Heading/Heading";
 
@@ -35,27 +35,54 @@ import MenuLayer from "../pages/Home/MenuOptions/MenuLayer/MenuLayer";
 
 import AdminRoute from "./AdminRoute"; // adjust to your path
 import AdminDashboard from "../pages/AdminDashboard/AdminDashboard";
+import UserLayout from "../features/user/UserLayout";
+// function DefaultLayout() {
+
+
+//   const  [isOpen, setIsOpen]: [boolean, React.Dispatch<React.SetStateAction<boolean>>] = useState(false);
+
+// function handleMenuToggle() {
+//     setIsOpen(!isOpen);
+//   };
+
+
+//   return (
+//     <>
+
+//       <Header layer_handler={handleMenuToggle} menuOpen={isOpen} />
+//       <MenuLayer variant="overlay"  isOnePage={isOpen}  setisOnePage={setIsOpen} />
+
+//       <Outlet />
+//     </>
+//   );
+// }
+
+
+
+import { useLocation } from "react-router-dom";
+
+import HomeStickers from "../components/HomeStickers/HomeStickers";
+
+
 function DefaultLayout() {
+  const [isOpen, setIsOpen] = useState(false);
+  const { pathname } = useLocation();
 
-
-  const  [isOpen, setIsOpen]: [boolean, React.Dispatch<React.SetStateAction<boolean>>] = useState(false);
-
-function handleMenuToggle() {
+  function handleMenuToggle() {
     setIsOpen(!isOpen);
-  };
-
+  }
 
   return (
     <>
-
       <Header layer_handler={handleMenuToggle} menuOpen={isOpen} />
-      <MenuLayer variant="overlay"  isOnePage={isOpen}  setisOnePage={setIsOpen} />
+      <MenuLayer variant="overlay" isOnePage={isOpen} setisOnePage={setIsOpen} />
 
       <Outlet />
+
+      {pathname === "/" && <HomeStickers />}
     </>
   );
 }
-
 function AppRoutes() {
   return (
     
@@ -93,13 +120,14 @@ function AppRoutes() {
         {/* Authentication */}
         <Route element={<PublicRoute />}>
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          
+          
         </Route>
 
         {/* Existing dashboard */}
-        <Route path="/dashboard" element={<ProtectedRoute />}>
+        {/* <Route path="/dashboard" element={<ProtectedRoute />}>
           <Route index element={<Dashboard />} />
-        </Route>
+        </Route> */}
 
         {/* Protected user area with shared bottom navigation */}
         <Route path="/book-my-time" element={<ProtectedRoute />}>
@@ -112,6 +140,8 @@ function AppRoutes() {
             <Route path="bookings" element={<UserBookings />} />
             <Route path="new" element={<NewBooking />} />
             <Route path="chat" element={<UserChat />} />
+          <Route path="*" element={<NotFound />} />
+
           </Route>
         </Route>
 

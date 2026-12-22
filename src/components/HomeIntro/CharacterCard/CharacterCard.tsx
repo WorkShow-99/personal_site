@@ -260,7 +260,7 @@ export default function CharacterCard() {
 
           <img
             className="character-card-image"
-            src="/images/pritam-character.png"
+            src="/images/pritam-character.webp"
             alt="Illustrated character of Pritam holding a laptop and stylus"
             draggable={false}
             style={{ transform: "scaleX(-1)" }}

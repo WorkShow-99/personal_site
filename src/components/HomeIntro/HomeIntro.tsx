@@ -6,6 +6,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import "./HomeIntro.css";
+import { useNavigate } from "react-router-dom";
 
 import AnimatedHeadline from "./Title/Title";
 import CharacterCard from "./CharacterCard/CharacterCard";
@@ -20,8 +21,22 @@ gsap.registerPlugin(useGSAP);
 export default function HomeIntro() {
 
   const sectionRef = useRef<HTMLElement>(null);
+    const navigate = useNavigate();
+
 
   
+  const handleChatClick = ()=>{
+    navigate("/chat-with-me");
+
+  }
+  const handleBookClick = ()=>{
+    navigate("/book-my-time");
+
+  }
+  // const handleBookClick = ()=>{
+  //   navigate("/book-my-time");
+
+  // }
 
   useGSAP(
     () => {
@@ -153,7 +168,7 @@ export default function HomeIntro() {
 
 
   {/* Chat sticker — upper right */}
-<div className=" absolute right-[63%] z-50 top-[72%] w-28 sm:right-[69%] sm:top-[75%] sm:w-36 md:right-[67%] md:top-[70%] md:w-48 lg:right-[62%] -rotate-12 lg:top-[72%] lg:w-56">
+<div onClick={handleChatClick} className="  absolute right-[63%] z-50 top-[72%] w-28 sm:right-[69%] sm:top-[75%] sm:w-36 md:right-[67%] md:top-[70%] md:w-48 lg:right-[62%] -rotate-12 lg:top-[72%] lg:w-56">
   <img
     src="/images/chat.png"
     alt="Chat with me"
@@ -163,7 +178,7 @@ export default function HomeIntro() {
 </div>
 
 {/* Book sticker — left side */}
-<div className="   absolute left-[75%] top-[58%] z-50 w-28 sm:left-[75%] sm:top-[35%] sm:-rotate-12 sm:w-36 md:left-[70%] md:top-[42%] md:-rotate-12 md:w-48 lg:left-[68%] lg:top-[50%] lg:w-56">
+<div onClick={handleBookClick} className="   absolute left-[75%] top-[58%] z-50 w-28 sm:left-[75%] sm:top-[35%] sm:-rotate-12 sm:w-36 md:left-[70%] md:top-[42%] md:-rotate-12 md:w-48 lg:left-[68%] lg:top-[50%] lg:w-56">
   <img
     src="/images/Book.png"
     alt="Book me for your time"

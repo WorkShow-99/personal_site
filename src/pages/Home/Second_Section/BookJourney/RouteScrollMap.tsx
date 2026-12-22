@@ -2441,9 +2441,9 @@ export default function RouteScrollMap({
         </svg>
       </div>
 
-      <div ref={infoBtnRef} className="infoButton">
+      {/* <div ref={infoBtnRef} className="infoButton">
         INFO
-      </div>
+      </div> */}
 
       {/* progress HUD (bar + counter), follows the stage's fade in/out */}
       <div ref={hudRef} className="route-hud" aria-hidden="true">

@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Icon.css";
-import myImage from './boy.png';
+import myImage from '../../../../../public/images/boy.png';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 

@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import UserBottomNav from "./components/UserBottomNav";
+import UserBottomNav from "./UserBottomNav/UserBottomNav";
 import "./UserLayout.css";
 
 export default function UserLayout() {

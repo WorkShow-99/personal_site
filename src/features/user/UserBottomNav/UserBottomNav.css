@@ -1,0 +1,169 @@
+/* Black tab docked to the bottom edge. Its bottom corners flare outward
+   (the two pseudo-elements) so it melts into the bottom of the screen. */
+.ubn {
+  --ubn-r: 22px; /* top corner + flare radius */
+  --ubn-bg: #000;
+  --ubn-pill: #1c1c1c; /* hovered item */
+  --ubn-muted: #8d8d8d; /* resting icon */
+
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+
+  background: var(--ubn-bg);
+  border-radius: var(--ubn-r) var(--ubn-r) 0 0;
+  transform: translateX(-50%);
+  animation: ubn-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ubn::before,
+.ubn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--ubn-r);
+  height: var(--ubn-r);
+  pointer-events: none;
+}
+
+.ubn::before {
+  right: 100%;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--ubn-r) - 0.5px),
+    var(--ubn-bg) var(--ubn-r)
+  );
+}
+
+.ubn::after {
+  left: 100%;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--ubn-r) - 0.5px),
+    var(--ubn-bg) var(--ubn-r)
+  );
+}
+
+.ubn__item {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  color: var(--ubn-muted);
+  text-decoration: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.ubn__item:focus-visible {
+  outline: 2px solid #42cbf0;
+  outline-offset: 2px;
+}
+
+.ubn__icon {
+  flex: none;
+}
+
+/* The label grows from 0 to its natural width, so the whole bar
+   widens smoothly instead of jumping. */
+.ubn__label-wrap {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ubn__label-clip {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ubn__label {
+  display: block;
+  padding-left: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Current page: white pill, label always visible */
+.ubn__item.is-active {
+  background: #fff;
+  color: #111;
+}
+
+.ubn__item.is-active .ubn__label-wrap {
+  grid-template-columns: 1fr;
+}
+
+.ubn__item.is-active .ubn__label {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover (mouse) or keyboard focus on the other items */
+.ubn__item:not(.is-active):focus-visible {
+  background: var(--ubn-pill);
+  color: #fff;
+}
+
+.ubn__item:not(.is-active):focus-visible .ubn__label-wrap {
+  grid-template-columns: 1fr;
+}
+
+.ubn__item:not(.is-active):focus-visible .ubn__label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .ubn__item:not(.is-active):hover {
+    background: var(--ubn-pill);
+    color: #fff;
+  }
+
+  .ubn__item:not(.is-active):hover .ubn__label-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .ubn__item:not(.is-active):hover .ubn__label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ubn-rise {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ubn {
+    animation: none;
+  }
+
+  .ubn__item,
+  .ubn__label-wrap,
+  .ubn__label {
+    transition: none;
+  }
+}
