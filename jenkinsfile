@@ -2,9 +2,17 @@ pipeline {
     agent any
 
     stages {
+
         stage('Hello') {
+            docker {
+                image 'node:18-alpine'
+            }
             steps {
-                echo 'Hello World'
+
+                sh '''
+                    npm --version 
+                    echo "Hello, World!"
+                '''
             }
         }
     }
