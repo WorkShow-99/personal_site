@@ -15,6 +15,7 @@ pipeline {
 
                 sh '''
                     npm --version 
+                    npm run build
                     echo "Hello, World!"
                 '''
             }
