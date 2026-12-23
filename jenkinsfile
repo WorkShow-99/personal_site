@@ -17,7 +17,7 @@ pipeline {
                     npm --version 
                     
 
-                    echo "Hello, World! how are you "
+                    echo "Hello, World! how are you doing?"
                 '''
             }
         }
