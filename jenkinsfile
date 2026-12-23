@@ -15,10 +15,9 @@ pipeline {
 
                 sh '''
                     npm --version 
-                    npm ci 
-                    npm run build
+                    
 
-                    echo "Hello, World!"
+                    echo "Hello, World! how are you "
                 '''
             }
         }
